@@ -3,7 +3,8 @@ import './globals.css';
 
 export const metadata = {
 	metadataBase: new URL('https://tedx.farookcollege.ac.in'),
-	title: 'TEDxFC X4',
+	// title: 'TEDxFC X4',
+	title: 'Codex',
 	description:
 		'TEDx Farook College is an independently organized TED event serving as a hub of ideas and knowledge for the thinkers of Malabar.',
 	keywords: [
