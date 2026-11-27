@@ -1,15 +1,18 @@
 'use client';
 
-import Lanyard from '@/components/Lanyard';
+import dynamic from 'next/dynamic';
 import { BookingForm } from '@/components/main/BookingForm';
 import { motion } from 'motion/react';
-import React from 'react';
+import { useState } from 'react';
 import Footer from '@/components/main/Footer';
 import Navbar from '@/components/main/Navbar';
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 
+const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
+
 export default function BookPage() {
+	const [lanyardState, setLanyardState] = useState('unloaded');
 	return (
 		<main className="relative min-h-screen">
 			<div className="absolute inset-0 bg-black -z-20"></div>
@@ -187,11 +190,15 @@ export default function BookPage() {
 					<motion.div
 						initial={{ opacity: 0, x: 60 }}
 						whileInView={{ opacity: 1, x: 0 }}
+						onViewportEnter={() => setLanyardState('visible')}
+						onViewportLeave={() => setLanyardState(state => state === 'unloaded' ? state : 'paused')}
 						transition={{ duration: 0.7 }}
 						className="border-t-4 border-red-500 relative w-full h-[300px] sm:h-[500px] md:h-[600px] lg:h-[700px] hidden md:flex items-center justify-center overflow-visible"
 					>
 						{/* The Lanyard component */}
-						<Lanyard position={[0, 5, 25]} fov={25} transparent={true} />
+						{lanyardState !== 'unloaded' && (
+							<Lanyard position={[0, 5, 25]} fov={25} active={lanyardState === 'visible'} />
+						)}
 					</motion.div>
 				</div>
 			</section>

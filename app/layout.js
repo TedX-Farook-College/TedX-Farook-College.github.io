@@ -1,11 +1,5 @@
-import { Inter } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import './globals.css';
-
-const InterSans = Inter({
-	variable: '--font-Inter',
-	subsets: ['latin'],
-});
 
 export const metadata = {
 	metadataBase: new URL('https://tedx.farookcollege.ac.in'),
@@ -22,7 +16,7 @@ export const metadata = {
 	],
 	authors: [{ name: 'TEDx Farook College' }],
 	openGraph: {
-		title: 'TedXFC X3 - Ideas Worth Spreading',
+		title: 'TedXFC X4 - Ideas Worth Spreading',
 		description:
 			'Join us for an unforgettable journey of innovation, inspiration.',
 		url: 'https://tedx.farookcollege.ac.in',
@@ -63,7 +57,7 @@ export default function RootLayout({ children }) {
 				<meta name="apple-mobile-web-app-title" content="TEDxFC" />
 			</head>
 
-			<body className={`${InterSans.variable} antialiased bg-black text-white`}>
+			<body className="antialiased bg-black text-white">
 				{/* ✅ GLOBAL SPACING FOR FIXED NAVBAR */}
 				<main className="pt-28">
 					{children}

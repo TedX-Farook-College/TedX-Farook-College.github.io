@@ -1,7 +1,6 @@
 import React from 'react'
 import Link from 'next/link';
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaPlay } from 'react-icons/fa'
-import { motion } from 'framer-motion'
 import { CiLocationOn, CiPhone, CiMail } from "react-icons/ci";
 
 const Footer = () => {
@@ -25,7 +24,7 @@ const Footer = () => {
 		<div className="bg-gradient-to-b from-neutral-900 to-black text-gray-300 px-6 md:px-16 lg:px-24 py-5 border-t border-neutral-800">
 			<div className="grid lg:grid-cols-2 md:grid-cols-2 sm:grid-cols-1 gap-10 text-base md:text-lg">
 				{/* Contact Section */}
-				<motion.div className="transition-all duration-300">
+				<div className="transition-all duration-300">
 					<h3 className="text-xl font-semibold mb-6 text-white tracking-wide text-center sm:text-left">
 						CONTACT US
 					</h3>
@@ -92,10 +91,10 @@ const Footer = () => {
 							<FaLinkedinIn />
 						</a>
 					</div>
-				</motion.div>
+				</div>
 
 				{/* Quick Links Section */}
-				<motion.div className="transition-all duration-500">
+				<div className="transition-all duration-500">
 					<h3 className="text-xl font-semibold mb-6 text-white tracking-wide text-center sm:text-left">
 						QUICK LINKS
 					</h3>
@@ -125,7 +124,7 @@ const Footer = () => {
 							))}
 						</div>
 					</div>
-				</motion.div>
+				</div>
 			</div>
 
 			{/* Bottom Line */}

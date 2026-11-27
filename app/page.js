@@ -1,7 +1,4 @@
-'use client';
-
-import React from 'react';
-import { motion } from 'motion/react';
+import * as motion from 'motion/react-client';
 import Footer from '../components/main/Footer';
 import Link from 'next/link';
 import Navbar from '@/components/main/Navbar';
@@ -38,96 +35,55 @@ export default function Home() {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#ff000010,transparent_70%)]"></div>
 
 				{/* Huge Background Text */}
-				<motion.h1
-					className="absolute inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
+				<h1
+					className="hero-season-number absolute inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
 					style={{
 						WebkitTextStroke: '3px rgba(255,0,0,0.5)',
 					}}
-					animate={{
-						scale: [1, 1.03, 1],
-						y: [0, -10, 0],
-					}}
-					transition={{
-						duration: 6,
-						repeat: Infinity,
-						ease: 'easeInOut',
-					}}
 				>
 					S4
-				</motion.h1>
+				</h1>
 
 				{/* Tag */}
-				<motion.div
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.6 }}
-					className="relative z-10 mb-5"
-				>
+				<div className="hero-intro relative z-10 mb-5">
 					<span className="border border-red-500/40 bg-red-500/10 text-red-400 px-5 py-2 rounded-full text-sm tracking-[0.2em] uppercase">
 						TEDxFarookCollege
 					</span>
-				</motion.div>
+				</div>
 
 				{/* Main Title */}
-				<motion.h2
-					className="text-5xl sm:text-6xl md:text-8xl font-extrabold relative z-10 leading-none"
-					initial={{ opacity: 0, y: 40 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ duration: 0.8 }}
-				>
+				<h2 className="hero-intro text-5xl sm:text-6xl md:text-8xl font-extrabold relative z-10 leading-none">
 					<span className="text-white">Season</span>{' '}
 					<span className="text-red-500">4</span>
-				</motion.h2>
+				</h2>
 
 				{/* Coming Soon */}
-				<motion.h3
-					className="text-xl sm:text-2xl md:text-4xl text-white/80 mt-4 font-light tracking-[0.25em] uppercase relative z-10"
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ delay: 0.2 }}
-				>
+				<h3 className="hero-intro text-xl sm:text-2xl md:text-4xl text-white/80 mt-4 font-light tracking-[0.25em] uppercase relative z-10">
 					Coming Soon
-				</motion.h3>
+				</h3>
 
 				{/* Description */}
-				<motion.p
-					className="text-white/60 mt-6 max-w-2xl relative z-10 text-sm sm:text-base leading-relaxed"
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ delay: 0.4 }}
-				>
+				<p className="hero-intro text-white/60 mt-6 max-w-2xl relative z-10 text-sm sm:text-base leading-relaxed">
 					A new stage. New stories. New perspectives. TEDxFarookCollege
 					returns with Season 4 — an experience designed to inspire,
 					challenge, and ignite ideas worth spreading.
-				</motion.p>
+				</p>
 
 				{/* Buttons */}
 
-				<div className="flex justify-center items-center mt-10 relative z-10">
-					<motion.div
-						initial={{ opacity: 0, y: 20 }}
-						animate={{ opacity: 1, y: 0 }}
-						transition={{ delay: 0.6 }}
+				<div className="hero-intro flex justify-center items-center mt-10 relative z-10">
+					<Link
+						href="/season-3"
+						className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]"
 					>
-						<Link href="/season-3">
-							<button className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-								Explore Past Season 
-							</button>
-						</Link>
-					</motion.div>
+						Explore Past Season
+					</Link>
 				</div>
 
 				{/* Bottom Scroll Text */}
-				<motion.div
-					className="absolute bottom-10 text-white/30 text-xs tracking-[0.3em] uppercase"
-					animate={{ opacity: [0.3, 1, 0.3] }}
-					transition={{
-						duration: 2,
-						repeat: Infinity,
-					}}
-				>
+				<div className="motion-safe:animate-pulse absolute bottom-10 text-white/30 text-xs tracking-[0.3em] uppercase">
 					Stay Tuned
-				</motion.div>
+				</div>
 			</section>
 
 			{/* Divider */}

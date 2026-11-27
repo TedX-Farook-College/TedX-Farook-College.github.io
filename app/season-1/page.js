@@ -1,12 +1,12 @@
 'use client';
 
 import React from 'react';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 import { motion } from 'motion/react';
 import Footer from '@/components/main/Footer';
 import Navbar from '@/components/main/Navbar';
 import Image from 'next/image';
+
+const MotionImage = motion.create(Image);
 
 export default function Season1() {
 	const containerVariants = {
@@ -119,9 +119,8 @@ export default function Season1() {
 
 			<motion.section
 				className="py-6 sm:py-8 md:py-10 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
-				initial="hidden"
-				whileInView="visible"
-				viewport={{ once: true }}
+				initial={false}
+				animate="visible"
 				variants={containerVariants}
 			>
 				<motion.div variants={itemVariants} transition={{ delay: 0 }}>
@@ -131,8 +130,10 @@ export default function Season1() {
 					Leads
 					<Image
 						src="/images/s1/leads.webp"
-						width={2915}
-						height={1025}
+						width={5831}
+						height={2051}
+						sizes="100vw"
+						priority
 						alt="A single wide image leads"
 						className="w-full mx-auto mb-2 object-cover"
 					/>
@@ -153,8 +154,11 @@ export default function Season1() {
 					Pre-event
 				</motion.p>
 				<div className="flex justify-center">
-					<motion.img
+					<MotionImage
 						src="/images/s1/gallery/Lumiere with glow.webp"
+						width={5831}
+						height={5256}
+						sizes="(min-width: 1024px) 896px, (min-width: 768px) 768px, (min-width: 640px) 672px, 320px"
 						alt="LUMIERE"
 						className="w-full max-w-xs sm:max-w-2xl md:max-w-3xl lg:max-w-4xl rounded-xl border-2 sm:border-4 border-red-500/50 shadow-lg"
 						variants={itemVariants}
@@ -231,15 +235,18 @@ export default function Season1() {
 			>
 				<div className="flex overflow-x-auto gap-3 sm:gap-4 pb-4 scrollbar-hide">
 					{[
-						'./images/s1/gallery/1.webp',
+						'/images/s1/gallery/1.webp',
 						'/images/s1/gallery/2.webp',
 						'/images/s1/gallery/3.webp',
 						'/images/s1/gallery/4.webp',
 						'/images/s1/gallery/5.webp',
 					].map((img, index) => (
-						<motion.img
+						<MotionImage
 							key={index}
 							src={img}
+							width={256}
+							height={160}
+							sizes="(min-width: 768px) 256px, (min-width: 640px) 224px, 192px"
 							alt={`Gallery ${index + 1}`}
 							className="w-48 sm:w-56 md:w-64 h-32 sm:h-36 md:h-40 object-cover rounded-lg shadow-md flex-shrink-0"
 							variants={itemVariants}

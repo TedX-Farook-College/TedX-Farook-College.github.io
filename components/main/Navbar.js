@@ -4,21 +4,16 @@ import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 
 const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [openDropdown, setOpenDropdown] = useState(null);
 	const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
-	const [isClient, setIsClient] = useState(false);
 
 	const pathname = usePathname();
 	const dropdownRef = useRef(null);
-
-	useEffect(() => {
-		setIsClient(true);
-	}, []);
-
 
 	useEffect(() => {
 		const handleClickOutside = (e) => {
@@ -39,9 +34,6 @@ const Navbar = () => {
 		};
 	}, [openDropdown]);
 
-	if (!isClient) return null;
-
-
 	const navItems = [
 		{ label: 'Home', href: '/' },
 		{ label: 'About', href: '/about' },
@@ -59,10 +51,7 @@ const Navbar = () => {
 		{ label: 'Contact', href: '/contact' },
 	];
 
-	const isActive = (item) => {
-		if (!isClient) return false;
-		return pathname === item.href;
-	};
+	const isActive = (item) => pathname === item.href;
 
 	const toggleDropdown = (label) => {
 		setOpenDropdown((prev) => (prev === label ? null : label));
@@ -138,7 +127,8 @@ const Navbar = () => {
 														>
 															<div className="border-l border-white/10 pl-4">
 																{item.children.map((child) => (
-																	<a
+																	<Link
+																		prefetch={false}
 																		key={child.href}
 																		href={child.href}
 																		onClick={() => setIsOpen(false)}
@@ -150,7 +140,7 @@ hover:translate-x-1
 "
 																	>
 																		{child.label}
-																	</a>
+																	</Link>
 																))}
 															</div>
 														</motion.div>
@@ -162,7 +152,8 @@ hover:translate-x-1
 
 									return (
 										<li key={item.href}>
-											<a
+											<Link
+												prefetch={false}
 												href={item.href}
 												onClick={() => setIsOpen(false)}
 												className={`block py-3 px-4 rounded-lg transition-colors ${isActive(item)
@@ -171,7 +162,7 @@ hover:translate-x-1
 													}`}
 											>
 												{item.label}
-											</a>
+											</Link>
 										</li>
 									);
 								})}
@@ -186,7 +177,7 @@ hover:translate-x-1
 	return (
 		<>
 			{/* NAVBAR */}
-			<motion.nav
+			<nav
 				className="
 fixed top-4 inset-x-0 mx-auto
 w-[95%] lg:w-[92%]
@@ -198,11 +189,9 @@ shadow-[0_10px_40px_rgba(0,0,0,0.45)]
 rounded-2xl
 z-[1000]
 "
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
 			>
 				{/* Logo */}
-				<a href="/">
+				<Link href="/" prefetch={false}>
 					<Image
 						width={240}
 						height={40}
@@ -210,9 +199,9 @@ z-[1000]
 						src="/images/tedx-logo/logo-white.webp"
 						alt="Logo"
 						className="w-32 sm:w-40 md:w-48 lg:w-60"
-						unoptimized
+						sizes="(min-width: 1024px) 240px, (min-width: 768px) 192px, (min-width: 640px) 160px, 128px"
 					/>
-				</a>
+				</Link>
 
 				{/* Desktop Menu */}
 				<ul className="hidden lg:flex gap-6 text-white/90">
@@ -259,7 +248,8 @@ shadow-[0_20px_60px_rgba(0,0,0,0.6)]
 
 												<div className="relative py-2">
 													{item.children.map((child) => (
-														<a
+														<Link
+															prefetch={false}
 															key={child.href}
 															href={child.href}
 															onClick={() => setOpenDropdown(null)}
@@ -276,7 +266,7 @@ hover:text-white hover:bg-white/10
 															<span className="ml-2 group-hover:translate-x-1 transition-transform duration-200">
 																{child.label}
 															</span>
-														</a>
+														</Link>
 													))}
 												</div>
 											</motion.div>
@@ -288,7 +278,8 @@ hover:text-white hover:bg-white/10
 
 						return (
 							<li key={item.href}>
-								<a
+								<Link
+									prefetch={false}
 									href={item.href}
 									className={`hover:text-white ${isActive(item)
 										? 'text-red-500 font-bold'
@@ -296,7 +287,7 @@ hover:text-white hover:bg-white/10
 										}`}
 								>
 									{item.label}
-								</a>
+								</Link>
 							</li>
 						);
 					})}
@@ -309,7 +300,7 @@ hover:text-white hover:bg-white/10
 				>
 					☰
 				</button>
-			</motion.nav>
+			</nav>
 
 			{/* MOBILE PORTAL */}
 			{mobileMenu}

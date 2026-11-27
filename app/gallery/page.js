@@ -1,5 +1,3 @@
-'use client'
-import React, { useState } from 'react';
 import DomeGallery from '@/components/DomeGallery';
 import Footer from '@/components/main/Footer';
 import Navbar from '@/components/main/Navbar';

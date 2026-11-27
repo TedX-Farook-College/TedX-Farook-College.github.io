@@ -41,9 +41,10 @@ export const HoverEffect = ({ items, className }) => {
 					</AnimatePresence>
 					<Card>
 						{item.logo && (
-							<img
+							<Image
 								width={300}
 								height={300}
+								sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
 								src={item.logo}
 								alt={item.logo || 'logo'}
 								className="w-full mb-4 h-48 object-contain rounded-t-2xl"
