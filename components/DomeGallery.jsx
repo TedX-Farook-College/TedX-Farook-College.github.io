@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useCallback } from 'react';
+import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
 import { useGesture } from '@use-gesture/react';
-import Image from 'next/image';
 
 const DEFAULT_IMAGES = [
   {
@@ -178,7 +177,7 @@ const DEFAULT_IMAGES = [
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/team.jpeg',
+    src: '/images/s3/gallery/team.webp',
     alt: 'Social media image'
   },
 ].map(image => ({
@@ -283,6 +282,7 @@ export default function DomeGallery({
   grayscale = true,
   overlayShow = ['top', 'bottom', 'left', 'right']
 }) {
+  const [renderedSegments, setRenderedSegments] = useState(Math.min(segments, 24));
   const rootRef = useRef(null);
   const mainRef = useRef(null);
   const sphereRef = useRef(null);
@@ -318,7 +318,18 @@ export default function DomeGallery({
     document.body.classList.remove('dg-scroll-lock');
   }, []);
 
-  const items = useMemo(() => buildItems(images, segments), [images, segments]);
+  useEffect(() => {
+    const compactViewport = window.matchMedia('(max-width: 767px)');
+    const updateSegments = () => {
+      setRenderedSegments(compactViewport.matches ? Math.min(segments, 24) : segments);
+    };
+
+    updateSegments();
+    compactViewport.addEventListener('change', updateSegments);
+    return () => compactViewport.removeEventListener('change', updateSegments);
+  }, [segments]);
+
+  const items = useMemo(() => buildItems(images, renderedSegments), [images, renderedSegments]);
 
   const applyTransform = (xDeg, yDeg) => {
     const el = sphereRef.current;
@@ -695,7 +706,7 @@ export default function DomeGallery({
     const sizeX = getDataNumber(parent, 'sizeX', 2);
     const sizeY = getDataNumber(parent, 'sizeY', 2);
 
-    const parentRot = computeItemBaseRotation(offsetX, offsetY, sizeX, sizeY, segments);
+    const parentRot = computeItemBaseRotation(offsetX, offsetY, sizeX, sizeY, renderedSegments);
     const parentY = normalizeAngle(parentRot.rotateY);
     const globalY = normalizeAngle(rotationRef.current.y);
     let rotY = -(parentY + globalY) % 360;
@@ -925,8 +936,8 @@ export default function DomeGallery({
         ref={rootRef}
         className="sphere-root relative w-full h-full"
         style={{
-          ['--segments-x']: segments,
-          ['--segments-y']: segments,
+          ['--segments-x']: renderedSegments,
+          ['--segments-y']: renderedSegments,
           ['--overlay-blur-color']: overlayBlurColor,
           ['--tile-radius']: imageBorderRadius,
           ['--enlarge-radius']: openedImageBorderRadius,
@@ -989,13 +1000,15 @@ export default function DomeGallery({
                     <img
                       src={it.preview || it.src}
                       loading={
-                        it.src === '/images/s2/gallery/18.webp' &&
+                        (it.src === '/images/s2/gallery/18.webp' ||
+                          it.src === '/images/s3/gallery/team.webp') &&
                           items.findIndex(item => item.src === it.src) === i
                           ? 'eager'
                           : 'lazy'
                       }
                       fetchPriority={
-                        it.src === '/images/s2/gallery/18.webp' &&
+                        (it.src === '/images/s2/gallery/18.webp' ||
+                          it.src === '/images/s3/gallery/team.webp') &&
                           items.findIndex(item => item.src === it.src) === i
                           ? 'high'
                           : undefined
@@ -1003,7 +1016,6 @@ export default function DomeGallery({
                       decoding="async"
                       draggable={false}
                       alt={it.alt || ""}
-                      sizes="(min-width: 1280px) min(34vh, 21vw), (min-width: 1024px) min(34vh, 25vw), (min-width: 640px) 180px, 165px"
                       className="object-cover pointer-events-none"
                       style={{
                         backfaceVisibility: 'hidden',
