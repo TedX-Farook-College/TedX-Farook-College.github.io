@@ -54,7 +54,7 @@ const Sponsors = () => {
     };
 
     return (
-        <div className=" min-h-screen text-white font-sans relative overflow-hidden" style={{
+        <div className=" min-h-screen text-white font-sans pt-20 md:pt-28 relative overflow-hidden" style={{
             backgroundImage: 'linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.85)), url("/images/bg.svg")', backgroundSize: 'cover', backgroundPosition: 'center',
             backgroundAttachment: 'fixed'
         }}>

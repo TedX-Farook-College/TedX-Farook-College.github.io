@@ -41,7 +41,7 @@ const Speakers = () => {
 
     return (
         <div
-            className="min-h-screen text-white font-sans relative overflow-hidden"
+            className="min-h-screen pt-20 md:pt-28 text-white font-sans relative overflow-hidden"
             style={{
                 backgroundImage:
                     'linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), url("/images/bg.svg")',

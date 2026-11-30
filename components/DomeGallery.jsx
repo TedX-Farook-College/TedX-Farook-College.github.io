@@ -988,15 +988,23 @@ export default function DomeGallery({
                     }}>
                     <img
                       src={it.preview || it.src}
-                      loading="lazy"
-                      decoding="async"
-                      draggable={false}
-                      alt={it.alt || ""}
-                      priority={
+                      loading={
                         (it.src === '/images/s2/gallery/18.jpg' ||
                           it.src === '/images/s3/gallery/team.jpeg') &&
                         items.findIndex(item => item.src === it.src) === i
+                          ? 'eager'
+                          : 'lazy'
                       }
+                      fetchPriority={
+                        (it.src === '/images/s2/gallery/18.jpg' ||
+                          it.src === '/images/s3/gallery/team.jpeg') &&
+                        items.findIndex(item => item.src === it.src) === i
+                          ? 'high'
+                          : undefined
+                      }
+                      decoding="async"
+                      draggable={false}
+                      alt={it.alt || ""}
                       sizes="(min-width: 1280px) min(34vh, 21vw), (min-width: 1024px) min(34vh, 25vw), (min-width: 640px) 180px, 165px"
                       className="object-cover pointer-events-none"
                       style={{

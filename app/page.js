@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react'
 import * as motion from 'motion/react-client';
 import Footer from '../components/main/Footer';
 import Link from 'next/link';
@@ -141,7 +144,6 @@ export default function Home() {
 						className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center"
 						variants={itemVariants}
 					>
-
 						Speakers
 					</motion.h1>
 
@@ -154,7 +156,7 @@ export default function Home() {
 								whileInView={{ opacity: 1, y: 0 }}
 								transition={{ delay: index * 0.08 }}
 								className="group perspective w-full"
-								onClick={() => handleCardClick(index)}
+								onClick={() => setFlippedIndex(current => current === index ? null : index)}
 							>
 								<div
 									className={`relative w-full inline-block transition-transform duration-700 transform-style-preserve-3d

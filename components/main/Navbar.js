@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import Link from 'next/link';
 import { createPortal } from 'react-dom';
 
 const Navbar = () => {
@@ -205,7 +204,7 @@ z-[1000]
 				</Link>
 
 				{/* Desktop Menu */}
-				<ul className="hidden lg:flex gap-6 text-white/90">
+				<ul className="hidden lg:flex sm:gap-4 md:gap-6 text-white/90">
 					{navItems.map((item) => {
 						if (item.children) {
 							return (
@@ -295,10 +294,7 @@ z-[1000]
 				</ul>
 
 				<a href="https://example.com/tickets" target="_blank" rel="noopener noreferrer">
-					<button className='
-					border border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105
-					md:text-lg lg:text-xl md:min-w-[240px] lg:min-w-[280px]'
-					>
+					<button className="shrink-0 whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
 						Get Tickets
 					</button>
 				</a>

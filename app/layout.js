@@ -60,7 +60,7 @@ export default function RootLayout({ children }) {
 
 			<body className="antialiased bg-black text-white">
 				{/* ✅ GLOBAL SPACING FOR FIXED NAVBAR */}
-				<main className="pt-28">
+				<main>
 					<NavigationLoading>
 						{children}
 					</NavigationLoading>
