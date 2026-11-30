@@ -12,19 +12,18 @@ function waitForVisibleImages() {
 			const images = Array.from(document.images).filter((image) => {
 				const bounds = image.getBoundingClientRect();
 				const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
-				return image.fetchPriority === 'high' || isVisible;
+				return isVisible;
 			});
 
 			Promise.all(
 				images.map((image) => {
-					if (image.complete) {
-						return Promise.resolve();
-					}
-
-					return new Promise((imageLoaded) => {
-						image.addEventListener('load', imageLoaded, { once: true });
-						image.addEventListener('error', imageLoaded, { once: true });
-					});
+					const loaded = image.complete
+						? Promise.resolve()
+						: new Promise((imageLoaded) => {
+							image.addEventListener('load', imageLoaded, { once: true });
+							image.addEventListener('error', imageLoaded, { once: true });
+						});
+					return loaded.then(() => image.decode?.()).catch(() => undefined);
 				})
 			).then(resolve);
 		});

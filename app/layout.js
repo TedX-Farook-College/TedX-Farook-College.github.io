@@ -1,5 +1,6 @@
 import { GoogleAnalytics } from '@next/third-parties/google';
 import NavigationLoading from '@/components/main/NavigationLoading';
+import MotionPreferences from '@/components/main/MotionPreferences';
 import './globals.css';
 
 export const metadata = {
@@ -16,6 +17,7 @@ export const metadata = {
 		'Education',
 	],
 	authors: [{ name: 'TEDx Farook College' }],
+	alternates: { canonical: 'https://tedx.farookcollege.ac.in/' },
 	openGraph: {
 		title: 'TedXFC X4 - Ideas Worth Spreading',
 		description:
@@ -61,9 +63,9 @@ export default function RootLayout({ children }) {
 			<body className="antialiased bg-black text-white">
 				{/* ✅ GLOBAL SPACING FOR FIXED NAVBAR */}
 				<main>
-					<NavigationLoading>
-						{children}
-					</NavigationLoading>
+					<MotionPreferences>
+						<NavigationLoading>{children}</NavigationLoading>
+					</MotionPreferences>
 				</main>
 
 

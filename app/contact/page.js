@@ -139,11 +139,12 @@ export default function Contact() {
 							<div className="mapouter w-full h-full">
 								<div className="gmap_canvas w-full h-full">
 									<iframe
+										title="Map showing Farook College, Kozhikode"
 										className="w-full h-full border-0"
 										allowFullScreen
 										loading="lazy"
 										referrerPolicy="no-referrer-when-downgrade"
-										src="https://www.google.com/maps/embed/v1/place?q=Farook%20college%2C%20Calicut&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+										src="https://maps.google.com/maps?q=Farook%20College%2C%20Calicut&z=13&output=embed"
 									></iframe>
 								</div>
 							</div>

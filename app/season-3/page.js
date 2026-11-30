@@ -148,7 +148,6 @@ const Season2 = () => {
                         width={1024}
                         height={1280}
                         sizes="(min-width: 1024px) 896px, (min-width: 768px) 576px, (min-width: 640px) 672px, 320px"
-                        priority
                         className="w-auto max-w-xs sm:max-w-2xl md:max-w-xl lg:max-w-4xl max-h-svh rounded-xl border-2 sm:border-4 border-red-500/50 shadow-lg"
                         variants={itemVariants}
                     />
@@ -164,9 +163,9 @@ const Season2 = () => {
             >
 
                 <motion.div variants={itemVariants}>
-                    <h1 className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center">
+                    <h2 className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center">
                         Speakers
-                    </h1>
+                    </h2>
 
                     <div className="grid gap-6 justify-center px-4 sm:px-6 md:px-8 lg:px-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                         {speakers.map((speaker, index) => (
@@ -285,9 +284,9 @@ const Season2 = () => {
                 viewport={{ once: true }}
                 variants={containerVariants}
             >
-                <h1 className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center">
+                <h2 className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center">
                     Sponsors
-                </h1>
+                </h2>
                 <motion.p
                     className="text-xs sm:text-sm text-gray-400 mb-6 sm:mb-8"
                     variants={itemVariants}

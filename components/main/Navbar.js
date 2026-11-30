@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,9 +12,51 @@ const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [openDropdown, setOpenDropdown] = useState(null);
 	const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
+	const [mobilePortalReady, setMobilePortalReady] = useState(false);
+	const menuButtonRef = useRef(null);
+	const mobileNavigationRef = useRef(null);
 
 	const pathname = usePathname();
 	const dropdownRef = useRef(null);
+
+	useEffect(() => setMobilePortalReady(true), []);
+
+	useEffect(() => {
+		if (!isOpen || !mobileNavigationRef.current) return;
+
+		const menuButton = menuButtonRef.current;
+		const previousFocus = document.activeElement;
+		const focusable = mobileNavigationRef.current.querySelectorAll('a[href], button:not([disabled])');
+		focusable[0]?.focus();
+
+		const handleKeyDown = (event) => {
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				setIsOpen(false);
+				return;
+			}
+
+			if (event.key !== 'Tab') return;
+			const items = mobileNavigationRef.current?.querySelectorAll('a[href], button:not([disabled])');
+			if (!items?.length) return;
+			const first = items[0];
+			const last = items[items.length - 1];
+			if (event.shiftKey && document.activeElement === first) {
+				event.preventDefault();
+				last.focus();
+			} else if (!event.shiftKey && document.activeElement === last) {
+				event.preventDefault();
+				first.focus();
+			}
+		};
+
+		document.addEventListener('keydown', handleKeyDown);
+		return () => {
+			document.removeEventListener('keydown', handleKeyDown);
+			if (menuButton?.isConnected) menuButton.focus();
+			else if (previousFocus instanceof HTMLElement) previousFocus.focus();
+		};
+	}, [isOpen, mobilePortalReady]);
 
 	useEffect(() => {
 		const handleClickOutside = (e) => {
@@ -64,7 +106,7 @@ const Navbar = () => {
 
 	// ================= MOBILE PORTAL =================
 	const mobileMenu =
-		typeof window !== 'undefined' &&
+		mobilePortalReady &&
 		createPortal(
 			<AnimatePresence>
 				{isOpen && (
@@ -81,6 +123,11 @@ const Navbar = () => {
 
 						{/* Sidebar */}
 						<motion.div
+							id="mobile-navigation"
+							ref={mobileNavigationRef}
+							role="dialog"
+							aria-modal="true"
+							aria-label="Mobile navigation"
 							initial={{ x: '100%' }}
 							animate={{ x: 0 }}
 							exit={{ x: '100%' }}
@@ -89,6 +136,7 @@ const Navbar = () => {
 						>
 							<div className="flex justify-end p-4">
 								<button
+									aria-label="Close navigation menu"
 									onClick={() => setIsOpen(false)}
 									className="text-white p-2 hover:bg-white/10 rounded-lg"
 								>
@@ -100,13 +148,14 @@ const Navbar = () => {
 							<ul className="flex flex-col gap-2 px-6 pb-6">
 								{navItems.map((item) => {
 									if (item.children) {
-										return (
-											<div key={item.label}>
-												<li>
+									return (
+										<li key={item.label}>
 													<button
 														onClick={() =>
 															toggleMobileDropdown(item.label)
 														}
+														aria-expanded={mobileOpenDropdown === item.label}
+														aria-controls="mobile-seasons-menu"
 														className="w-full flex justify-between items-center py-3 px-4 text-white/90 hover:bg-white/10 rounded-lg"
 													>
 														{item.label}
@@ -123,6 +172,7 @@ const Navbar = () => {
 													<AnimatePresence>
 														{mobileOpenDropdown === item.label && (
 															<motion.div
+																id="mobile-seasons-menu"
 																initial={{ opacity: 0, height: 0 }}
 																animate={{ opacity: 1, height: 'auto' }}
 																exit={{ opacity: 0, height: 0 }}
@@ -150,8 +200,7 @@ const Navbar = () => {
 															</motion.div>
 														)}
 													</AnimatePresence>
-												</li>
-											</div>
+										</li>
 										);
 									}
 
@@ -298,15 +347,17 @@ z-[1000]
 					})}
 				</ul>
 				<div>
-					{/* <a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer"> */}
-					<button className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
+					<Link href="/book" className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
 						Get Tickets <IoTicketOutline className="ml-2" size={20} />
-					</button>
-					{/* </a> */}
+					</Link>
 				</div>
 
 				{/* Mobile Button */}
 				<button
+					ref={menuButtonRef}
+					aria-label="Open navigation menu"
+					aria-expanded={isOpen}
+					aria-controls="mobile-navigation"
 					className="lg:hidden text-white"
 					onClick={() => setIsOpen(true)}
 				>

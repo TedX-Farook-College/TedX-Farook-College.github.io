@@ -14,7 +14,7 @@ const Lanyard = dynamic(() => import('@/components/Lanyard'), { ssr: false });
 export default function BookPage() {
 	const [lanyardState, setLanyardState] = useState('unloaded');
 	return (
-		<main className="relative min-h-screen">
+		<div className="relative min-h-screen">
 			<div className="absolute inset-0 bg-black -z-20"></div>
 			<Image
 				src="/gradient.png"
@@ -83,7 +83,7 @@ export default function BookPage() {
 										icon="lucide:calendar"
 										className="text-red-600 size-6"
 									/>
-									<span className="c">November 28, 2025</span>
+									<span className="c">Please check with the organizers for current event dates.</span>
 								</motion.div>
 								<motion.div
 									className="flex items-center gap-4"
@@ -92,7 +92,7 @@ export default function BookPage() {
 									transition={{ duration: 0.5, delay: 0.1 }}
 								>
 									<Icon icon="lucide:clock" className="text-red-600 size-6" />
-									<span className="text-base">03:00 PM - 10:00 PM</span>
+									<span className="text-base">Please check with the organizers for the current schedule.</span>
 								</motion.div>
 								<motion.div
 									className="flex items-center gap-4"
@@ -205,6 +205,6 @@ export default function BookPage() {
 			</section>
 
 			<Footer />
-		</main>
+		</div>
 	);
 }

@@ -1,8 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X } from 'lucide-react';
+import { motion } from 'motion/react';
 import Footer from '@/components/main/Footer';
 import Navbar from '@/components/main/Navbar';
 

@@ -30,12 +30,12 @@ export default function Home() {
 
 
 	const speakers = [
-		{ image: '/images/s3/speakers/Aleena-Aakashamittayi.webp', name: <i>Aleena Aakashamittayi</i>, desc: <span>Poet, writer and Dalit feminist thinker from Kerala whose work explores themes of horror, mythology, gender, religion and caste politics. Her poetry often blends the supernatural with everyday experiences, offering a distinct perspective rooted in the Dalit Christian experience. Her poetry collection <i>Silk Route</i> has won Kerala State Sahitya Akademi Kanakashree Award.</span> },
-		{ image: '/images/s3/speakers/Dr.-Habeeb-C.webp', name: <i>Dr. Habeeb C</i>, desc: <span>Dr. Habeeb C, president of the Kerala Federation of the Blind, is a leading disability rights advocate and scholar in Disability Studies. An Assistant Professor at Farook College, he’s also a noted speaker, musician, and trainer promoting inclusion and awareness.</span> },
-		{ image: '/images/s3/speakers/Naseef-Kalayath.webp', name: <i>Naseef Kalayath</i>, desc: <span>Writer and storyteller from Pookkottur, Malappuram. Writing under the name <i>Chithalukal</i>, he shares stories that touch on love, faith, and the little moments that shape our lives. His debut novel “Kadeeja” was published by DC Books. Naseef also works as a scriptwriter and content creator, bringing ordinary stories to life with honesty and heart.</span> },
-		{ image: '/images/s3/speakers/pt-muhammed.webp', name: <i>PT Muhammed</i>, desc: <span>A versatile social entrepreneur, PT Muhammad left a stable job in Delhi after being inspired by the <i>Food on Wheels</i> project, later becoming its CEO. He also leads the <i>Sukoon Edu Foundation</i>, working to spread education at the grassroots and promote community development. Known for his <i>PT Stories</i> video series that captures his experiences of travelling across North India, he has built a strong social media presence while also excelling as a brand specialist and UI/UX designer.</span> },
-		{ image: '/images/s3/speakers/RJ-Twinkle-Sheethal.webp', name: <i>RJ Twinkle Sheethal</i>, desc: <span>From charging up airwaves to capturing hearts on screen, Twinkle Sheetal has been a voice of charm and authenticity. She began her journey as an RJ with Club FM, hosting the vibrant morning show and the much-loved segment <i>Tune in with Twinkle</i>. Her natural flair for connecting with people later took her to television, where she became a familiar face as the host of <i>Udan Panam</i> on Mazhavil Manorama. Today, she continues to inspire and entertain as a talk show host and content creator on Instagram.</span> },
-		{ image: '/images/s3/speakers/Shibli-Rahiman-K-P.webp', name: <i>Shibli Rahiman K P</i>, desc: <span>Visionary entrepreneur and ecosystem builder, currently Chairman of RAC. He leads initiatives to empower founders and strengthen Kerala’s startup ecosystem. He has co-founded and guided multiple ventures under RAC and its associated companies. Shibli’s work spans ideation to investment and growth acceleration, making him a trusted mentor committed to democratizing entrepreneurship and driving sustainable economic growth through innovation.</span> },
+		{ image: '/images/s3/speakers/Aleena-Aakashamittayi.webp', name: 'Aleena Aakashamittayi', desc: <span>Poet, writer and Dalit feminist thinker from Kerala whose work explores themes of horror, mythology, gender, religion and caste politics. Her poetry often blends the supernatural with everyday experiences, offering a distinct perspective rooted in the Dalit Christian experience. Her poetry collection <i>Silk Route</i> has won Kerala State Sahitya Akademi Kanakashree Award.</span> },
+		{ image: '/images/s3/speakers/Dr.-Habeeb-C.webp', name: 'Dr. Habeeb C', desc: <span>Dr. Habeeb C, president of the Kerala Federation of the Blind, is a leading disability rights advocate and scholar in Disability Studies. An Assistant Professor at Farook College, he’s also a noted speaker, musician, and trainer promoting inclusion and awareness.</span> },
+		{ image: '/images/s3/speakers/Naseef-Kalayath.webp', name: 'Naseef Kalayath', desc: <span>Writer and storyteller from Pookkottur, Malappuram. Writing under the name <i>Chithalukal</i>, he shares stories that touch on love, faith, and the little moments that shape our lives. His debut novel “Kadeeja” was published by DC Books. Naseef also works as a scriptwriter and content creator, bringing ordinary stories to life with honesty and heart.</span> },
+		{ image: '/images/s3/speakers/pt-muhammed.webp', name: 'PT Muhammed', desc: <span>A versatile social entrepreneur, PT Muhammad left a stable job in Delhi after being inspired by the <i>Food on Wheels</i> project, later becoming its CEO. He also leads the <i>Sukoon Edu Foundation</i>, working to spread education at the grassroots and promote community development. Known for his <i>PT Stories</i> video series that captures his experiences of travelling across North India, he has built a strong social media presence while also excelling as a brand specialist and UI/UX designer.</span> },
+		{ image: '/images/s3/speakers/RJ-Twinkle-Sheethal.webp', name: 'RJ Twinkle Sheethal', desc: <span>From charging up airwaves to capturing hearts on screen, Twinkle Sheetal has been a voice of charm and authenticity. She began her journey as an RJ with Club FM, hosting the vibrant morning show and the much-loved segment <i>Tune in with Twinkle</i>. Her natural flair for connecting with people later took her to television, where she became a familiar face as the host of <i>Udan Panam</i> on Mazhavil Manorama. Today, she continues to inspire and entertain as a talk show host and content creator on Instagram.</span> },
+		{ image: '/images/s3/speakers/Shibli-Rahiman-K-P.webp', name: 'Shibli Rahiman K P', desc: <span>Visionary entrepreneur and ecosystem builder, currently Chairman of RAC. He leads initiatives to empower founders and strengthen Kerala’s startup ecosystem. He has co-founded and guided multiple ventures under RAC and its associated companies. Shibli’s work spans ideation to investment and growth acceleration, making him a trusted mentor committed to democratizing entrepreneurship and driving sustainable economic growth through innovation.</span> },
 	];
 
 	return (
@@ -52,14 +52,15 @@ export default function Home() {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#ff000010,transparent_70%)]"></div>
 
 				{/* Huge Background Text */}
-				<h1
+				<div
+					aria-hidden="true"
 					className="hero-season-number absolute inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
 					style={{
 						WebkitTextStroke: '3px rgba(255,0,0,0.5)',
 					}}
 				>
 					S4
-				</h1>
+				</div>
 
 				{/* Tag */}
 				<div className="hero-intro relative z-10 mb-5">
@@ -69,10 +70,10 @@ export default function Home() {
 				</div>
 
 				{/* Main Title */}
-				<h2 className="hero-intro text-5xl sm:text-6xl md:text-8xl font-extrabold relative z-10 leading-none">
+				<h1 className="hero-intro text-5xl sm:text-6xl md:text-8xl font-extrabold relative z-10 leading-none">
 					<span className="text-white">Season</span>{' '}
 					<span className="text-red-500">4</span>
-				</h2>
+				</h1>
 
 				{/* Coming Soon */}
 				{/* <motion.h3
@@ -100,15 +101,13 @@ export default function Home() {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 0.6 }}
 					>
-						<Link href="/season-3">
-							<button className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-								Explore Past Season
-							</button>
+						<Link href="/season-3" className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
+							Explore Past Season
 						</Link>
 						{/* <a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer"> */}
-						<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
+						<Link href="/book" className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
 							Get Tickets <IoTicketOutline className="ml-2" />
-						</button>
+						</Link>
 						{/* </a> */}
 					</motion.div>
 				</div>
@@ -141,12 +140,12 @@ export default function Home() {
 
 
 				<motion.div variants={itemVariants}>
-					<motion.h1
+					<motion.h2
 						className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center"
 						variants={itemVariants}
 					>
 						Speakers
-					</motion.h1>
+					</motion.h2>
 
 					<div className="grid gap-6 justify-center px-4 sm:px-6 md:px-8 lg:px-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 						{speakers.map((speaker, index) => (
@@ -182,7 +181,7 @@ export default function Home() {
 								 rounded-xl border border-red-700 px-4 py-4 flex flex-col justify-center items-center
 								 text-center text-sm sm:text-base text-red-100 leading-snug rotate-y-180 backface-hidden overflow-y-auto scrollbar-none"
 									>
-										<p className="text-lg font-semibold text-red-400 mb-2">{speaker.name}</p>
+										<p className="text-lg font-semibold text-red-400 mb-2"><i>{speaker.name}</i></p>
 										<div>{speaker.desc}</div>
 									</div>
 								</div>

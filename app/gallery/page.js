@@ -4,7 +4,7 @@ import Navbar from '@/components/main/Navbar';
 
 export default function Home() {
 	return (
-		<main className="relative min-h-screen pt-10 md:pt-20 overflow-x-hidden">
+		<div className="relative min-h-screen pt-10 md:pt-20 overflow-x-hidden">
 			<div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black -z-20" />
 
 			<div aria-hidden="true" className="pointer-events-none h-0 w-[40rem] absolute top-[0%] right-[0] shadow-[0_0_900px_20px_#ff2b06] rotate-[30deg] -z-10" />
@@ -36,6 +36,6 @@ export default function Home() {
 			</section>
 
 			<Footer />
-		</main>
+		</div>
 	);
 }

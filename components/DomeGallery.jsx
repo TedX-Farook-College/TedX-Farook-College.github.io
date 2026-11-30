@@ -559,8 +559,8 @@ export default function DomeGallery({
     const scrim = scrimRef.current;
     if (!scrim) return;
 
-    const close = () => {
-      if (performance.now() - openStartedAtRef.current < 250) return;
+    const close = (keyboard = false) => {
+      if (!keyboard && performance.now() - openStartedAtRef.current < 250) return;
       const el = focusedElRef.current;
       if (!el) return;
       const parent = el.parentElement;
@@ -578,6 +578,9 @@ export default function DomeGallery({
         el.style.visibility = '';
         el.style.zIndex = 0;
         focusedElRef.current = null;
+        viewerRef.current?.setAttribute('aria-hidden', 'true');
+        viewerRef.current?.setAttribute('aria-label', 'Expanded gallery image');
+        el.focus({ preventScroll: true });
         rootRef.current?.removeAttribute('data-enlarging');
         openingRef.current = false;
         return;
@@ -667,6 +670,9 @@ export default function DomeGallery({
                 el.style.transition = '';
                 el.style.opacity = '';
                 openingRef.current = false;
+                viewerRef.current?.setAttribute('aria-hidden', 'true');
+                viewerRef.current?.setAttribute('aria-label', 'Expanded gallery image');
+                el.focus({ preventScroll: true });
                 if (!draggingRef.current && rootRef.current?.getAttribute('data-enlarging') !== 'true')
                   document.body.classList.remove('dg-scroll-lock');
               }, 300);
@@ -682,7 +688,14 @@ export default function DomeGallery({
 
     scrim.addEventListener('click', close);
     const onKey = e => {
-      if (e.key === 'Escape') close();
+      if (!focusedElRef.current) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close(true);
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        viewerRef.current?.focus({ preventScroll: true });
+      }
     };
     window.addEventListener('keydown', onKey);
 
@@ -763,6 +776,9 @@ export default function DomeGallery({
 
     const rawSrc = parent.dataset.src || el.querySelector('img')?.src || '';
     const rawAlt = parent.dataset.alt || el.querySelector('img')?.alt || '';
+    viewerRef.current?.setAttribute('aria-hidden', 'false');
+    viewerRef.current?.setAttribute('aria-label', rawAlt ? `Expanded image: ${rawAlt}` : 'Expanded gallery image');
+    viewerRef.current?.focus({ preventScroll: true });
     const preview = el.querySelector('img')?.currentSrc;
     if (preview) {
       overlay.style.background = `center / cover url(${JSON.stringify(preview)})`;
@@ -943,7 +959,7 @@ export default function DomeGallery({
           ['--enlarge-radius']: openedImageBorderRadius,
           ['--image-filter']: grayscale ? 'grayscale(1)' : 'none'
         }}>
-        <main
+        <div
           ref={mainRef}
           className="absolute inset-0 grid place-items-center overflow-hidden select-none bg-transparent"
           style={{
@@ -977,6 +993,12 @@ export default function DomeGallery({
                     role="button"
                     tabIndex={0}
                     aria-label={it.alt || 'Open image'}
+                    onKeyDown={e => {
+                      if (e.key !== 'Enter' && e.key !== ' ') return;
+                      e.preventDefault();
+                      if (e.repeat || openingRef.current) return;
+                      openItemFromElement(e.currentTarget);
+                    }}
                     onClick={e => {
                       if (draggingRef.current) return;
                       if (movedRef.current) return;
@@ -999,20 +1021,7 @@ export default function DomeGallery({
                     }}>
                     <img
                       src={it.preview || it.src}
-                      loading={
-                        (it.src === '/images/s2/gallery/18.webp' ||
-                          it.src === '/images/s3/gallery/team.webp') &&
-                          items.findIndex(item => item.src === it.src) === i
-                          ? 'eager'
-                          : 'lazy'
-                      }
-                      fetchPriority={
-                        (it.src === '/images/s2/gallery/18.webp' ||
-                          it.src === '/images/s3/gallery/team.webp') &&
-                          items.findIndex(item => item.src === it.src) === i
-                          ? 'high'
-                          : undefined
-                      }
+                      loading="lazy"
                       decoding="async"
                       draggable={false}
                       alt={it.alt || ""}
@@ -1082,6 +1091,11 @@ export default function DomeGallery({
 
           <div
             ref={viewerRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Expanded gallery image"
+            aria-hidden="true"
+            tabIndex={-1}
             className="absolute inset-0 z-20 pointer-events-none flex items-center justify-center"
             style={{ padding: 'var(--viewer-pad)' }}>
             <div
@@ -1096,7 +1110,7 @@ export default function DomeGallery({
               className="viewer-frame h-full aspect-square flex"
               style={{ borderRadius: `var(--enlarge-radius, ${openedImageBorderRadius})` }} />
           </div>
-        </main>
+        </div>
       </div>
     </>
   );

@@ -127,7 +127,6 @@ const Season2 = () => {
 						alt="DHOW"
 						// width={4081}
 						// height={2556}
-						priority
 						// sizes="(min-width: 1024px) 896px, (min-width: 768px) 768px, (min-width: 640px) 672px, calc(100vw - 2rem)"
 						className="w-full max-w-xs sm:max-w-2xl md:max-w-3xl lg:max-w-4xl rounded-xl border-2 sm:border-4 border-red-500/50 shadow-lg"
 						variants={itemVariants}
