@@ -26,155 +26,155 @@ const DEFAULT_IMAGES = [
     alt: 'Geometric pattern'
   },
   {
-    src: '/images/s2/gallery/1.jpg',
+    src: '/images/s2/gallery/1.webp',
     alt: 'Textured surface'
   },
   {
-    src: '/images/s2/gallery/2.jpg',
+    src: '/images/s2/gallery/2.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/3.jpg',
+    src: '/images/s2/gallery/3.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/4.jpg',
+    src: '/images/s2/gallery/4.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/5.jpg',
+    src: '/images/s2/gallery/5.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/6.jpg',
+    src: '/images/s2/gallery/6.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/7.jpg',
+    src: '/images/s2/gallery/7.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/8.jpg',
+    src: '/images/s2/gallery/8.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/8.jpg',
+    src: '/images/s2/gallery/8.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/9.jpg',
+    src: '/images/s2/gallery/9.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/9.jpg',
+    src: '/images/s2/gallery/9.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/10.jpg',
+    src: '/images/s2/gallery/10.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/11.jpg',
+    src: '/images/s2/gallery/11.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/12.jpg',
+    src: '/images/s2/gallery/12.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/13.jpg',
+    src: '/images/s2/gallery/13.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/14.jpg',
+    src: '/images/s2/gallery/14.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/15.jpg',
+    src: '/images/s2/gallery/15.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/16.jpg',
+    src: '/images/s2/gallery/16.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/17.jpg',
+    src: '/images/s2/gallery/17.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/18.jpg',
+    src: '/images/s2/gallery/18.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/19.jpg',
+    src: '/images/s2/gallery/19.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s2/gallery/20.jpg',
+    src: '/images/s2/gallery/20.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/1.jpg',
+    src: '/images/s3/gallery/1.webp',
     alt: 'Textured surface'
   },
   {
-    src: '/images/s3/gallery/2.jpg',
+    src: '/images/s3/gallery/2.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/3.jpg',
+    src: '/images/s3/gallery/3.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/4.jpg',
+    src: '/images/s3/gallery/4.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/5.jpg',
+    src: '/images/s3/gallery/5.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/6.jpg',
+    src: '/images/s3/gallery/6.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/7.jpg',
+    src: '/images/s3/gallery/7.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/8.jpg',
+    src: '/images/s3/gallery/8.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/8.jpg',
+    src: '/images/s3/gallery/8.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/9.jpg',
+    src: '/images/s3/gallery/9.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/9.jpg',
+    src: '/images/s3/gallery/9.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/10.jpg',
+    src: '/images/s3/gallery/10.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/11.jpg',
+    src: '/images/s3/gallery/11.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/12.jpg',
+    src: '/images/s3/gallery/12.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/13.jpg',
+    src: '/images/s3/gallery/13.webp',
     alt: 'Social media image'
   },
   {
-    src: '/images/s3/gallery/14.jpg',
+    src: '/images/s3/gallery/14.webp',
     alt: 'Social media image'
   },
   {
@@ -989,16 +989,14 @@ export default function DomeGallery({
                     <img
                       src={it.preview || it.src}
                       loading={
-                        (it.src === '/images/s2/gallery/18.jpg' ||
-                          it.src === '/images/s3/gallery/team.jpeg') &&
-                        items.findIndex(item => item.src === it.src) === i
+                        it.src === '/images/s2/gallery/18.webp' &&
+                          items.findIndex(item => item.src === it.src) === i
                           ? 'eager'
                           : 'lazy'
                       }
                       fetchPriority={
-                        (it.src === '/images/s2/gallery/18.jpg' ||
-                          it.src === '/images/s3/gallery/team.jpeg') &&
-                        items.findIndex(item => item.src === it.src) === i
+                        it.src === '/images/s2/gallery/18.webp' &&
+                          items.findIndex(item => item.src === it.src) === i
                           ? 'high'
                           : undefined
                       }
