@@ -4,6 +4,33 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import LoadingPortal from '@/components/main/LoadingPortal';
 
+const imageWaitRoutes = new Set(['/season-1', '/season-2', '/season-3']);
+
+function waitForVisibleImages() {
+	return new Promise((resolve) => {
+		requestAnimationFrame(() => {
+			const images = Array.from(document.images).filter((image) => {
+				const bounds = image.getBoundingClientRect();
+				const isVisible = bounds.bottom > 0 && bounds.top < window.innerHeight;
+				return image.fetchPriority === 'high' || isVisible;
+			});
+
+			Promise.all(
+				images.map((image) => {
+					if (image.complete) {
+						return Promise.resolve();
+					}
+
+					return new Promise((imageLoaded) => {
+						image.addEventListener('load', imageLoaded, { once: true });
+						image.addEventListener('error', imageLoaded, { once: true });
+					});
+				})
+			).then(resolve);
+		});
+	});
+}
+
 export default function NavigationLoading({ children }) {
 	const pathname = usePathname();
 	const [isLoading, setIsLoading] = useState(true);
@@ -23,8 +50,28 @@ export default function NavigationLoading({ children }) {
 	}, [isLoading]);
 
 	useEffect(() => {
-		setIsLoading(false);
 		window.clearTimeout(fallbackTimeout.current);
+		let cancelled = false;
+
+		if (!imageWaitRoutes.has(pathname)) {
+			setIsLoading(false);
+			return;
+		}
+
+		setIsLoading(true);
+		const imageWaitTimeout = window.setTimeout(() => {
+			if (!cancelled) setIsLoading(false);
+		}, 15000);
+
+		waitForVisibleImages().then(() => {
+			window.clearTimeout(imageWaitTimeout);
+			if (!cancelled) setIsLoading(false);
+		});
+
+		return () => {
+			cancelled = true;
+			window.clearTimeout(imageWaitTimeout);
+		};
 	}, [pathname]);
 
 	useEffect(

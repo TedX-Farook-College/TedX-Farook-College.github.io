@@ -74,7 +74,7 @@ const Navbar = () => {
 							initial={{ opacity: 0 }}
 							animate={{ opacity: 1 }}
 							exit={{ opacity: 0 }}
-							className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[1000]"
+							className="fixed inset-0 bg-black/65 z-[1000]"
 							onClick={() => setIsOpen(false)}
 						/>
 
@@ -85,7 +85,7 @@ const Navbar = () => {
 							animate={{ x: 0 }}
 							exit={{ x: '100%' }}
 							transition={{ duration: 0.3 }}
-							className="fixed top-0 justify-end right-0 bottom-0 w-72 sm:w-80 bg-black border-l border-red-500/30 z-[1100] overflow-y-auto"
+							className="fixed top-0 justify-end right-0 bottom-0 w-72 sm:w-80 bg-black border-l border-red-500/30 z-[1100] overflow-y-auto will-change-transform"
 						>
 							<div className="flex justify-end p-4">
 								<button
