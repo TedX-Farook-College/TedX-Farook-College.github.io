@@ -22,14 +22,14 @@ export function SponsorCard({ logo, name, link, className }) {
 
 	if (link) {
 		return (
-			<Link
+			<a
 				href={link}
 				target="_blank"
 				rel="noopener noreferrer"
 				className="relative group block h-full w-full"
 			>
 				{cardContent}
-			</Link>
+			</a>
 		);
 	}
 
