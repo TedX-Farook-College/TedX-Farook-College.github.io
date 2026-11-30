@@ -6,7 +6,6 @@ import { motion, AnimatePresence } from 'motion/react';
 import { GetStartedButton } from '@/components/ui/GetStartedButton';
 import { Icon } from '@iconify/react';
 import { cn } from '@/lib/utils';
-import { getSafeInternalRedirect, handleRazorpayPaymentSuccess } from '@/lib/payment-validation.mjs';
 
 const API_BASE_URL = 'https://api.makemypass.com';
 const EVENT_SLUG = 'tedx-fc-s3';
@@ -17,24 +16,14 @@ const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_KB * 1024;
 const MAX_FILE_SIZE_MB = Math.round(MAX_FILE_SIZE_KB / 1024);
 const VALID_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
-const scriptLoads = new Map();
-
 const loadScript = (src) => {
-	if (window.Razorpay) return Promise.resolve(true);
-	if (scriptLoads.has(src)) return scriptLoads.get(src);
-
-	const scriptPromise = new Promise((resolve, reject) => {
+	return new Promise((resolve, reject) => {
 		const script = document.createElement('script');
 		script.src = src;
 		script.onload = () => resolve(true);
-		script.onerror = () => reject(new Error('Failed to load the payment gateway.'));
+		script.onerror = () => reject(new Error(`Failed to load script ${src}`));
 		document.body.appendChild(script);
 	});
-	scriptLoads.set(src, scriptPromise);
-	scriptPromise.catch(() => {
-		scriptLoads.delete(src);
-	});
-	return scriptPromise;
 };
 
 export function BookingForm() {
@@ -82,7 +71,8 @@ export function BookingForm() {
 
 	useEffect(() => {
 		const fetchEventInfo = async () => {
-						try {
+			script.onerror = () => reject(new Error(`Failed to load script ${src}`));
+			try {
 				setIsLoading(true);
 				setErrors({});
 				const response = await fetch(
@@ -106,6 +96,10 @@ export function BookingForm() {
 					rawPrice: parseFloat(ticket.price),
 				}));
 
+				console.log('[DEBUG] fetchEventInfo: Success', {
+					eventData,
+					apiTickets,
+				});
 
 				setTicketOptions(apiTickets);
 				setEventInfo(eventData);
@@ -123,6 +117,9 @@ export function BookingForm() {
 				const isStudent = defaultTicket && defaultTicket.name === 'STUDENT';
 				const studentStatus = isStudent ? 'Yes' : 'No';
 
+				console.log(
+					`[DEBUG] fetchEventInfo: Default ticket is "${defaultTicket?.name}". Setting student status to: ${studentStatus}`
+				);
 
 				setFormData((prev) => ({
 					...prev,
@@ -130,7 +127,9 @@ export function BookingForm() {
 					are_you_a_student_: studentStatus,
 				}));
 			} catch (error) {
-								setErrors({
+				console.error('[DEBUG] fetchEventInfo: FAILED', error);
+
+				setErrors({
 					general: 'Could not load booking information. Please refresh.',
 				});
 			} finally {
@@ -142,7 +141,9 @@ export function BookingForm() {
 	}, []);
 
 	const validate = () => {
-				let tempErrors = {};
+		console.log('[DEBUG] validate: Running...');
+
+		let tempErrors = {};
 		if (!formData.name.trim()) {
 			tempErrors.name = 'Name is required.';
 		}
@@ -167,7 +168,8 @@ export function BookingForm() {
 
 		setErrors(tempErrors);
 		const isValid = Object.keys(tempErrors).length === 0;
-				return isValid;
+		console.log('[DEBUG] validate: Result', { isValid, errors: tempErrors });
+		return isValid;
 	};
 
 	const handleChange = (e) => {
@@ -180,7 +182,11 @@ export function BookingForm() {
 
 	const handleFileChange = (e) => {
 		const file = e.target.files[0];
-				setErrors((prev) => ({ ...prev, student_id_card: null }));
+		console.log(
+			'[DEBUG] handleFileChange:',
+			file ? file.name : 'No file selected'
+		);
+		setErrors((prev) => ({ ...prev, student_id_card: null }));
 
 		if (!file) {
 			setFormData((prev) => ({ ...prev, student_id_card: null }));
@@ -220,11 +226,15 @@ export function BookingForm() {
 		const isStudent = selectedTicket && selectedTicket.name === 'STUDENT';
 		const studentStatus = isStudent ? 'Yes' : 'No';
 
+		console.log(
+			`[DEBUG] handleTicketTypeChange: Selected "${selectedTicket?.name}". Setting student status to: ${studentStatus}`
+		);
 
 		handleStudentChange(studentStatus);
 	};
 
 	const displayRazorpay = async (orderData) => {
+		console.log('[DEBUG] displayRazorpay: Initializing Razorpay with order data:', orderData);
 
 		try {
 			await loadScript('https://checkout.razorpay.com/v1/checkout.js');
@@ -241,23 +251,57 @@ export function BookingForm() {
 				order_id: orderData.order_id,
 
 				handler: async (response) => {
-					await handleRazorpayPaymentSuccess(fetch, response, {
-						onSuccess: (ticketData) => {
-						setSubmitStatus('success');
-						setSubmitMessage(ticketData.followup_msg || 'Booking successful! Check your email.');
-						},
-						onError: () => {
+					console.log('[DEBUG] Razorpay Handler: Success response from Razorpay:', response);
+
+					try {
+						const paymentValidation = await fetch(
+							`${API_BASE_URL}/makemypass/public-form/validate-payment/`,
+							{
+								method: 'POST',
+								headers: { 'Content-Type': 'application/json' },
+								body: JSON.stringify({
+									order_id: response.razorpay_order_id,
+									payment_id: response.razorpay_payment_id,
+									payment_session_id: null,
+									gateway: 'Razorpay',
+								}),
+							}
+						);
+
+						const ticketData = await paymentValidation.json();
+						console.log('[DEBUG] Razorpay Handler: Payment validation response:', ticketData);
+
+						if (!paymentValidation.ok || ticketData.hasError) {
+							throw new Error(ticketData.message || 'Payment validation failed.');
+						}
+
+						const finalTicketData = ticketData.response;
+						console.log('[DEBUG] Razorpay Handler: Payment validation SUCCESS', finalTicketData);
+
+						await handleRazorpayPaymentSuccess(fetch, response, {
+							onSuccess: (ticketData) => {
+								setSubmitStatus('success');
+								setSubmitMessage(finalTicketData.followup_msg || 'Booking successful! Check your email.');
+							},
+						});
+					} catch (error) {
+						console.error('[DEBUG] Razorpay Handler: Payment validation FAILED', error);
 						setSubmitStatus('error');
 						setSubmitMessage('Payment successful, but ticket confirmation failed. Please contact support.');
-						},
-						onRedirect: (path) => router.push(path),
-					});
-					setIsSubmitting(false);
+					} finally {
+						console.log('[DEBUG] Handler completed. Resetting isSubmitting...');
+						setIsSubmitting(false);
+					}
+
+					if (ticketData?.response?.redirection) {
+						router.push(ticketData.response.redirection);
+					}
 				},
 
 				modal: {
 					ondismiss: () => {
-												setSubmitStatus('error');
+						console.warn('[DEBUG] displayRazorpay: User dismissed Razorpay modal.');
+						setSubmitStatus('error');
 						setSubmitMessage('Payment was cancelled. Please try again.');
 						setIsSubmitting(false);
 					},
@@ -270,14 +314,16 @@ export function BookingForm() {
 			const rzp = new window.Razorpay(options);
 
 			rzp.on('payment.failed', (response) => {
-								setSubmitStatus('error');
+				console.error('[DEBUG] Razorpay: Payment failed', response.error);
+				setSubmitStatus('error');
 				setSubmitMessage('Payment failed. Please try again.');
 				setIsSubmitting(false);
 			});
 
 			rzp.open();
 		} catch (error) {
-						setSubmitStatus('error');
+			console.error('[DEBUG] displayRazorpay: FAILED to load script or open modal', error);
+			setSubmitStatus('error');
 			setSubmitMessage(error.message || 'Payment gateway failed to load.');
 			setIsSubmitting(false);
 		}
@@ -285,24 +331,30 @@ export function BookingForm() {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
-				setSubmitStatus(null);
+		console.log('[DEBUG] handleSubmit: Starting...');
+		setSubmitStatus(null);
 		setSubmitMessage('');
 
 		if (!validate()) {
-						return;
+			console.log('[DEBUG] handleSubmit: Starting...');
+			return;
 		}
 
 		setIsSubmitting(true);
+		console.log('[DEBUG] handleSubmit: Current Form State', formData);
 
 		try {
-						const rsvpFormData = new FormData();
+			console.log(
+				'[DEBUG] handleSubmit: STEP 2 - validate-rsvp - Building FormData...'
+			);
+			const rsvpFormData = new FormData();
 			rsvpFormData.append('name', formData.name);
 			rsvpFormData.append('email', formData.email);
 			rsvpFormData.append('phone', `+91${formData.phone}`);
 			rsvpFormData.append('food', formData.food);
 			rsvpFormData.append('are_you_a_student_', formData.are_you_a_student_);
 
-								const rsvpResponse = await fetch(
+			const rsvpResponse = await fetch(
 				`${API_BASE_URL}/makemypass/public-form/${EVENT_ID}/validate-rsvp/`,
 				{
 					method: 'POST',
@@ -311,6 +363,10 @@ export function BookingForm() {
 			);
 
 			const rsvpData = await rsvpResponse.json();
+			console.log(
+				'[DEBUG] handleSubmit: STEP 2 - validate-rsvp - Server Response:',
+				rsvpData
+			);
 
 			if (!rsvpResponse.ok || rsvpData.hasError) {
 				const fieldErrors = {};
@@ -323,7 +379,11 @@ export function BookingForm() {
 				throw new Error('Server validation failed.');
 			}
 
-						const orderFormData = new FormData();
+			console.log(
+				'[DEBUG] handleSubmit: STEP 4 - submit - Building FormData...'
+			);
+
+			const orderFormData = new FormData();
 			orderFormData.append('name', formData.name);
 			orderFormData.append('email', formData.email);
 			orderFormData.append('phone', `+91${formData.phone}`);
@@ -353,6 +413,11 @@ export function BookingForm() {
 
 			const orderData = await orderResponse.json();
 
+			console.log(
+				'[DEBUG] handleSubmit: STEP 4 - submit - Server Response:',
+				orderData
+			);
+
 			if (!orderResponse.ok || orderData.hasError) {
 				throw new Error(orderData.message?.detail || 'Failed to create order.');
 			}
@@ -360,6 +425,7 @@ export function BookingForm() {
 			const orderResponseData = orderData.response;
 
 			if (!orderResponseData.gateway) {
+				console.log('[DEBUG] handleSubmit: Path taken: FREE');
 				setSubmitStatus('success');
 				setSubmitMessage(
 					orderResponseData.followup_msg || 'Registration successful!'
@@ -377,14 +443,17 @@ export function BookingForm() {
 				});
 				if (fileInputRef.current) fileInputRef.current.value = '';
 
-				const redirect = getSafeInternalRedirect(orderResponseData.redirection);
-				if (redirect) router.push(redirect);
+				if (orderResponseData.redirection) {
+					router.push(orderResponseData.redirection);
+				}
 			} else if (orderResponseData.gateway === 'Razorpay') {
+				console.log('[DEBUG] handleSubmit: Path taken: PAID (Razorpay)');
 				await displayRazorpay(orderResponseData);
 			} else {
 				throw new Error('The selected payment method is currently unavailable. Please contact support.');
 			}
 		} catch (error) {
+			console.error('[DEBUG] handleSubmit: FAILED', error);
 			setSubmitStatus('error');
 			setSubmitMessage(
 				error.message || 'Something went wrong. Please try again.'
@@ -444,9 +513,11 @@ export function BookingForm() {
 						<p className="text-white/60 text-sm mt-4">
 							{eventInfo?.redirection
 								? 'You will be redirected shortly...'
-												: <Link href="/" className="flex items-center text-white text-lg font-medium mt-6 hover:text-red-500 transition-all duration-200">
+								: <Link href="/">
+									<a className="flex items-center text-white text-lg font-medium mt-6 hover:text-red-500 transition-all duration-200">
 										Go Back to Home
 										<Icon icon="fe:arrow-right" className="ml-2 text-xl" />
+									</a>
 								</Link>}
 						</p>
 					</motion.div>
