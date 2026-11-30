@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import Footer from '@/components/main/Footer';
 import { SponsorMarquee } from '@/components/main/SponsorMarquee';
 import { HoverEffect } from '@/components/ui/card-hover-effect';
-import { hoverEffectSponsors } from '@/lib/sponsors';
+import { hoverEffectSponsors } from '../../lib/sponsors.js';
 import Navbar from '@/components/main/Navbar';
 
 const Sponsors = () => {

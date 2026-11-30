@@ -10,7 +10,7 @@ export const HoverEffect = ({ items, className }) => {
 	return (
 		<div
 			className={cn(
-				'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 py-10',
+				'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 py-10',
 				className
 			)}
 		>
@@ -40,10 +40,10 @@ export const HoverEffect = ({ items, className }) => {
 								<Image
 									width={300}
 									height={300}
-									sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+									// sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
 									src={item.logo}
 									alt={`${item.name} logo`}
-									// sizes="(max-width: 640px) 100vw, 300px"
+									sizes="(max-width: 640px) 100vw, 300px"
 									className="w-full h-48 object-contain rounded-t-2xl"
 								/>
 							)}

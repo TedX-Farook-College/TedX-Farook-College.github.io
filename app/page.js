@@ -6,6 +6,7 @@ import Footer from '../components/main/Footer';
 import Link from 'next/link';
 import Image from 'next/image';
 import Navbar from '@/components/main/Navbar';
+import { IoTicketOutline } from "react-icons/io5";
 
 export default function Home() {
 	const containerVariants = {
@@ -104,9 +105,9 @@ export default function Home() {
 								Explore Past Season
 							</button>
 						</Link>
-						<a href="https://example.com/tickets" target="_blank" rel="noopener noreferrer">
-							<button className="border border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-								Get Tickets
+						<a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer">
+							<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
+								Get Tickets <IoTicketOutline className="ml-2" />
 							</button>
 						</a>
 					</motion.div>
