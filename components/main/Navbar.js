@@ -298,11 +298,11 @@ z-[1000]
 					})}
 				</ul>
 				<div>
-					<a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer">
-						<button className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
-							Get Tickets <IoTicketOutline className="ml-2" size={20} />
-						</button>
-					</a>
+					{/* <a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer"> */}
+					<button className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
+						Get Tickets <IoTicketOutline className="ml-2" size={20} />
+					</button>
+					{/* </a> */}
 				</div>
 
 				{/* Mobile Button */}

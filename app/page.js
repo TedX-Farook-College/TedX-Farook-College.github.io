@@ -105,11 +105,11 @@ export default function Home() {
 								Explore Past Season
 							</button>
 						</Link>
-						<a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer">
-							<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-								Get Tickets <IoTicketOutline className="ml-2" />
-							</button>
-						</a>
+						{/* <a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer"> */}
+						<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
+							Get Tickets <IoTicketOutline className="ml-2" />
+						</button>
+						{/* </a> */}
 					</motion.div>
 				</div>
 
