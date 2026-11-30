@@ -5,21 +5,16 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
 import { createPortal } from 'react-dom';
 
 const Navbar = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [openDropdown, setOpenDropdown] = useState(null);
 	const [mobileOpenDropdown, setMobileOpenDropdown] = useState(null);
-	const [isClient, setIsClient] = useState(false);
 
 	const pathname = usePathname();
 	const dropdownRef = useRef(null);
-
-	useEffect(() => {
-		setIsClient(true);
-	}, []);
-
 
 	useEffect(() => {
 		const handleClickOutside = (e) => {
@@ -40,9 +35,6 @@ const Navbar = () => {
 		};
 	}, [openDropdown]);
 
-	if (!isClient) return null;
-
-
 	const navItems = [
 		{ label: 'Home', href: '/' },
 		{ label: 'About', href: '/about' },
@@ -60,10 +52,7 @@ const Navbar = () => {
 		{ label: 'Contact', href: '/contact' },
 	];
 
-	const isActive = (item) => {
-		if (!isClient) return false;
-		return pathname === item.href;
-	};
+	const isActive = (item) => pathname === item.href;
 
 	const toggleDropdown = (label) => {
 		setOpenDropdown((prev) => (prev === label ? null : label));
@@ -140,6 +129,7 @@ const Navbar = () => {
 															<div className="border-l border-white/10 pl-4">
 																{item.children.map((child) => (
 																	<Link
+																		prefetch={false}
 																		key={child.href}
 																		href={child.href}
 																		onClick={() => setIsOpen(false)}
@@ -164,6 +154,7 @@ const Navbar = () => {
 									return (
 										<li key={item.href}>
 											<Link
+												prefetch={false}
 												href={item.href}
 												onClick={() => setIsOpen(false)}
 												className={`block py-3 px-4 rounded-lg transition-colors ${isActive(item)
@@ -187,23 +178,21 @@ const Navbar = () => {
 	return (
 		<>
 			{/* NAVBAR */}
-			<motion.nav
+			<nav
 				className="
-					fixed top-4 inset-x-0 mx-auto
-					w-[95%] lg:w-[92%]
-					flex justify-between items-center
-					px-4 sm:px-8 md:px-12 lg:px-16 py-4
-					backdrop-blur-2xl bg-white/5
-					border border-white/10
-					shadow-[0_10px_40px_rgba(0,0,0,0.45)]
-					rounded-2xl
-					z-[1000]
-					"
-				initial={{ opacity: 0 }}
-				animate={{ opacity: 1 }}
+fixed top-4 inset-x-0 mx-auto
+w-[95%] lg:w-[92%]
+flex justify-between items-center
+px-4 sm:px-8 md:px-12 lg:px-16 py-4
+backdrop-blur-2xl bg-white/5
+border border-white/10
+shadow-[0_10px_40px_rgba(0,0,0,0.45)]
+rounded-2xl
+z-[1000]
+"
 			>
 				{/* Logo */}
-				<Link href="/">
+				<Link href="/" prefetch={false}>
 					<Image
 						width={240}
 						height={40}
@@ -211,7 +200,7 @@ const Navbar = () => {
 						src="/images/tedx-logo/logo-white.webp"
 						alt="Logo"
 						className="w-32 sm:w-40 md:w-48 lg:w-60"
-						unoptimized
+						sizes="(min-width: 1024px) 240px, (min-width: 768px) 192px, (min-width: 640px) 160px, 128px"
 					/>
 				</Link>
 
@@ -261,6 +250,7 @@ const Navbar = () => {
 												<div className="relative py-2">
 													{item.children.map((child) => (
 														<Link
+															prefetch={false}
 															key={child.href}
 															href={child.href}
 															onClick={() => setOpenDropdown(null)}
@@ -290,6 +280,7 @@ const Navbar = () => {
 						return (
 							<li key={item.href}>
 								<Link
+									prefetch={false}
 									href={item.href}
 									className={`hover:text-white ${isActive(item)
 										? 'text-red-500 font-bold'
@@ -319,7 +310,7 @@ const Navbar = () => {
 				>
 					☰
 				</button>
-			</motion.nav>
+			</nav>
 
 			{/* MOBILE PORTAL */}
 			{mobileMenu}

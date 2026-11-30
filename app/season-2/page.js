@@ -8,6 +8,8 @@ import Navbar from '@/components/main/Navbar';
 import Image from 'next/image';
 import MotionImage from '@/components/ui/MotionImage';
 
+const MotionImage = motion.create(Image);
+
 const Season2 = () => {
 	const containerVariants = {
 		hidden: { opacity: 0 },
@@ -46,7 +48,7 @@ const Season2 = () => {
 		{
 			name: 'RJ Lishna',
 			role: 'TEDx Speaker Farook College',
-			image: '/images/s2/speakers/3.svg',
+			image: '/images/s2/speakers/3.webp',
 		},
 		{
 			name: 'Anees Poovathi',
@@ -56,12 +58,12 @@ const Season2 = () => {
 		{
 			name: 'Abida Rasheed',
 			role: 'TEDx Speaker Farook College',
-			image: '/images/s2/speakers/5.svg',
+			image: '/images/s2/speakers/5.webp',
 		},
 		{
 			name: 'Sabari',
 			role: 'TEDx Speaker Farook College',
-			image: '/images/s2/speakers/6.svg',
+			image: '/images/s2/speakers/6.webp',
 		},
 	];
 
@@ -84,9 +86,8 @@ const Season2 = () => {
 
 			<motion.section
 				className="py-6 sm:py-8 md:py-10 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
-				initial="hidden"
-				whileInView="visible"
-				viewport={{ once: true }}
+				initial={false}
+				animate="visible"
 				variants={containerVariants}
 			>
 				<motion.div variants={itemVariants} transition={{ delay: 0 }}>
@@ -95,11 +96,12 @@ const Season2 = () => {
 					</h1>
 					Leads
 					<Image
-						width={5831}
-						height={2063}
-						src="/images/s2/leads.svg"
-						alt="A single wide image leads"
+						width={2560}
+						height={906}
+						sizes="100vw"
 						priority
+						src="/images/s2/leads.webp"
+						alt="A single wide image leads"
 						className="w-full mx-auto mb-2 object-cover"
 					/>
 				</motion.div>
@@ -120,12 +122,15 @@ const Season2 = () => {
 				</motion.p>
 				<div className="flex justify-center">
 					<MotionImage
-						src="/images/s2/gallery/dhow.svg"
+						src="/images/s2/gallery/dhow.webp"
+						width={1600}
+						height={1002}
+						sizes="(min-width: 1024px) 896px, (min-width: 768px) 768px, (min-width: 640px) 672px, 320px"
 						alt="DHOW"
-						width={4081}
-						height={2556}
+						// width={4081}
+						// height={2556}
 						priority
-						sizes="(min-width: 1024px) 896px, (min-width: 768px) 768px, (min-width: 640px) 672px, calc(100vw - 2rem)"
+						// sizes="(min-width: 1024px) 896px, (min-width: 768px) 768px, (min-width: 640px) 672px, calc(100vw - 2rem)"
 						className="w-full max-w-xs sm:max-w-2xl md:max-w-3xl lg:max-w-4xl rounded-xl border-2 sm:border-4 border-red-500/50 shadow-lg"
 						variants={itemVariants}
 					/>
@@ -154,8 +159,9 @@ const Season2 = () => {
 							transition={{ delay: index * 0.1 }}
 						>
 							<Image
-								height={500}
-								width={500}
+								height={1363}
+								width={900}
+								sizes="(min-width: 1024px) 400px, (min-width: 768px) 256px, 240px"
 								src={speaker.image}
 								alt={speaker.name}
 								className="object-cover w-60 md:w-64 lg:w-100"
@@ -183,6 +189,7 @@ const Season2 = () => {
 								width={500}
 								height={500}
 								src={img}
+								sizes="(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
 								alt={`Gallery ${index + 1}`}
 								className="w-full h-36 sm:h-40 md:h-48 lg:h-56 object-cover"
 							/>
@@ -200,9 +207,10 @@ const Season2 = () => {
 									<Image
 										width={500}
 										height={500}
+										sizes="(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
 										src={img}
 										alt={`Gallery image ${index + 1}`}
-										sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+										// sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
 										className="w-full h-36 sm:h-40 md:h-48 lg:h-56 object-cover blur-[1.5px] brightness-90"
 									/>
 								</motion.div>
@@ -251,11 +259,12 @@ const Season2 = () => {
 							transition={{ delay: index * 0.1 }}
 						>
 							<Image
-								width={500}
-								height={500}
+								width={320}
+								height={160}
+								sizes="(min-width: 768px) 25vw, (min-width: 640px) 33vw, 50vw"
 								src={sponsor.logo}
 								alt={sponsor.name}
-								className="w-auto h-12 sm:h-14 md:h-16 object-contain"
+								className="w-auto max-h-12 sm:max-h-14 md:max-h-16 object-contain"
 							/>
 						</motion.div>
 					))}

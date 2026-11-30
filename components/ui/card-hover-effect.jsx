@@ -44,6 +44,7 @@ export const HoverEffect = ({ items, className }) => {
 							<Image
 								width={300}
 								height={300}
+								sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
 								src={item.logo}
 								alt={`${item.name} logo`}
 								sizes="(max-width: 640px) 100vw, 300px"

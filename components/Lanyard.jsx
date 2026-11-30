@@ -14,10 +14,12 @@ export default function Lanyard({
 	gravity = [0, -40, 0],
 	fov = 20,
 	transparent = true,
+	active = true,
 }) {
 	return (
 		<div className="relative z-0 flex h-full min-h-0 w-full items-center justify-center">
 			<Canvas
+				frameloop={active ? 'always' : 'never'}
 				camera={{ position: position, fov: fov }}
 				gl={{ alpha: transparent }}
 				onCreated={({ gl }) =>

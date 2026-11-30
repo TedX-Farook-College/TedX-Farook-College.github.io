@@ -1,12 +1,6 @@
-import { Inter } from 'next/font/google';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import NavigationLoading from '@/components/main/NavigationLoading';
 import './globals.css';
-
-const InterSans = Inter({
-	variable: '--font-Inter',
-	subsets: ['latin'],
-});
 
 export const metadata = {
 	metadataBase: new URL('https://tedx.farookcollege.ac.in'),
@@ -64,7 +58,7 @@ export default function RootLayout({ children }) {
 				<meta name="apple-mobile-web-app-title" content="TEDxFC" />
 			</head>
 
-			<body className={`${InterSans.variable} antialiased bg-black text-white`}>
+			<body className="antialiased bg-black text-white">
 				{/* ✅ GLOBAL SPACING FOR FIXED NAVBAR */}
 				<main className="pt-28">
 					<NavigationLoading>

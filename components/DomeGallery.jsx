@@ -181,7 +181,10 @@ const DEFAULT_IMAGES = [
     src: '/images/s3/gallery/team.jpeg',
     alt: 'Social media image'
   },
-];
+].map(image => ({
+  ...image,
+  preview: image.src.replace('/gallery/', '/gallery/previews/').replace(/\.[^.]+$/, '.webp')
+}));
 
 const DEFAULTS = {
   maxVerticalRotationDeg: 10,
@@ -226,7 +229,7 @@ function buildItems(pool, seg) {
     if (typeof image === 'string') {
       return { src: image, alt: '' };
     }
-    return { src: image.src || '', alt: image.alt || '' };
+    return { src: image.src || '', alt: image.alt || '', preview: image.preview };
   });
 
   const usedImages = Array.from(
@@ -249,8 +252,7 @@ function buildItems(pool, seg) {
 
   return coords.map((c, i) => ({
     ...c,
-    src: usedImages[i].src,
-    alt: usedImages[i].alt
+    ...usedImages[i]
   }));
 }
 
@@ -750,13 +752,17 @@ export default function DomeGallery({
 
     const rawSrc = parent.dataset.src || el.querySelector('img')?.src || '';
     const rawAlt = parent.dataset.alt || el.querySelector('img')?.alt || '';
+    const preview = el.querySelector('img')?.currentSrc;
+    if (preview) {
+      overlay.style.background = `center / cover url(${JSON.stringify(preview)})`;
+    }
+    overlay.style.filter = grayscale ? 'grayscale(1)' : 'none';
     const img = document.createElement('img');
     img.src = rawSrc;
     img.alt = rawAlt;
     img.style.width = '100%';
     img.style.height = '100%';
     img.style.objectFit = 'cover';
-    img.style.filter = grayscale ? 'grayscale(1)' : 'none';
     overlay.appendChild(img);
     viewerRef.current.appendChild(overlay);
 
@@ -980,9 +986,10 @@ export default function DomeGallery({
                       borderRadius: `var(--tile-radius, ${imageBorderRadius})`,
                       backfaceVisibility: 'hidden'
                     }}>
-                    <Image
-                      fill
-                      src={it.src}
+                    <img
+                      src={it.preview || it.src}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                       alt={it.alt || ""}
                       priority={
