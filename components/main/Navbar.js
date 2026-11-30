@@ -46,8 +46,8 @@ const Navbar = () => {
 	const navItems = [
 		{ label: 'Home', href: '/' },
 		{ label: 'About', href: '/about' },
-		// { label: 'Speakers', href: '/speakers' },
-		// { label: 'Sponsors', href: '/sponsors' },
+		{ label: 'Speakers', href: '/speakers' },
+		{ label: 'Sponsors', href: '/sponsors' },
 		{
 			label: 'Seasons',
 			children: [
@@ -144,11 +144,11 @@ const Navbar = () => {
 																		href={child.href}
 																		onClick={() => setIsOpen(false)}
 																		className="
-block py-2 px-2 text-sm text-white/70
-transition-all duration-200
-hover:text-white
-hover:translate-x-1
-"
+																			block py-2 px-2 text-sm text-white/70
+																			transition-all duration-200
+																			hover:text-white
+																			hover:translate-x-1
+																			"
 																	>
 																		{child.label}
 																	</Link>
@@ -189,16 +189,16 @@ hover:translate-x-1
 			{/* NAVBAR */}
 			<motion.nav
 				className="
-fixed top-4 inset-x-0 mx-auto
-w-[95%] lg:w-[92%]
-flex justify-between items-center
-px-4 sm:px-8 md:px-12 lg:px-16 py-4
-backdrop-blur-2xl bg-white/5
-border border-white/10
-shadow-[0_10px_40px_rgba(0,0,0,0.45)]
-rounded-2xl
-z-[1000]
-"
+					fixed top-4 inset-x-0 mx-auto
+					w-[95%] lg:w-[92%]
+					flex justify-between items-center
+					px-4 sm:px-8 md:px-12 lg:px-16 py-4
+					backdrop-blur-2xl bg-white/5
+					border border-white/10
+					shadow-[0_10px_40px_rgba(0,0,0,0.45)]
+					rounded-2xl
+					z-[1000]
+					"
 				initial={{ opacity: 0 }}
 				animate={{ opacity: 1 }}
 			>
@@ -244,16 +244,16 @@ z-[1000]
 												exit={{ opacity: 0, y: 14, scale: 0.95 }}
 												transition={{ duration: 0.2, ease: 'easeOut' }}
 												className="
-absolute top-10 left-0
-min-w-[200px]
-rounded-2xl
-overflow-hidden
+													absolute top-10 left-0
+													min-w-[200px]
+													rounded-2xl
+													overflow-hidden
 
-bg-white/10 backdrop-blur-2xl
-border border-white/20
+													bg-white/10 backdrop-blur-2xl
+													border border-white/20
 
-shadow-[0_20px_60px_rgba(0,0,0,0.6)]
-"
+													shadow-[0_20px_60px_rgba(0,0,0,0.6)]
+													"
 											>
 												{/* soft glow top highlight */}
 												<div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent pointer-events-none" />
@@ -265,11 +265,11 @@ shadow-[0_20px_60px_rgba(0,0,0,0.6)]
 															href={child.href}
 															onClick={() => setOpenDropdown(null)}
 															className="
-group relative flex items-center
-px-5 py-3 text-sm text-white/80
-transition-all duration-200
-hover:text-white hover:bg-white/10
-"
+																group relative flex items-center
+																px-5 py-3 text-sm text-white/80
+																transition-all duration-200
+																hover:text-white hover:bg-white/10
+																"
 														>
 															{/* left indicator line */}
 															<span className="absolute left-0 h-0 w-1 bg-red-500 group-hover:h-full transition-all duration-300 rounded-r" />
@@ -302,6 +302,15 @@ hover:text-white hover:bg-white/10
 						);
 					})}
 				</ul>
+
+				<a href="https://example.com/tickets" target="_blank" rel="noopener noreferrer">
+					<button className='
+					border border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105
+					md:text-lg lg:text-xl md:min-w-[240px] lg:min-w-[280px]'
+					>
+						Get Tickets
+					</button>
+				</a>
 
 				{/* Mobile Button */}
 				<button

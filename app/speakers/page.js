@@ -109,15 +109,6 @@ const Speakers = () => {
                             </motion.div>
                         ))}
                     </div>
-
-
-
-
-
-
-
-
-
                 </motion.div>
             </motion.section>
 
