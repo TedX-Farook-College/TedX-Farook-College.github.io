@@ -282,7 +282,7 @@ export default function DomeGallery({
   grayscale = true,
   overlayShow = ['top', 'bottom', 'left', 'right']
 }) {
-  const [renderedSegments, setRenderedSegments] = useState(Math.min(segments, 24));
+  const [renderedSegments, setRenderedSegments] = useState(Math.min(segments, 20));
   const rootRef = useRef(null);
   const mainRef = useRef(null);
   const sphereRef = useRef(null);
@@ -321,7 +321,7 @@ export default function DomeGallery({
   useEffect(() => {
     const compactViewport = window.matchMedia('(max-width: 767px)');
     const updateSegments = () => {
-      setRenderedSegments(compactViewport.matches ? Math.min(segments, 24) : segments);
+      setRenderedSegments(compactViewport.matches ? Math.min(segments, 20) : segments);
     };
 
     updateSegments();
