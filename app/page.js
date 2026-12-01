@@ -126,15 +126,15 @@ export default function Home() {
 			</section>
 
 			{/*Speaker Section*/}
-			<motion.section
+			{/* <motion.section
 				className="py-12 sm:py-16 md:py-20 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
 				initial="hidden"
 				whileInView="visible"
 				viewport={{ once: true }}
 				variants={containerVariants}
-			>
+			> */}
 
-				<div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[300px] sm:w-[450px] md:w-[550px] h-[300px] sm:h-[450px] md:h-[550px] bg-red-600/50 rounded-full blur-[180px] opacity-30 pointer-events-none" />
+			{/* <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[300px] sm:w-[450px] md:w-[550px] h-[300px] sm:h-[450px] md:h-[550px] bg-red-600/50 rounded-full blur-[180px] opacity-30 pointer-events-none" />
 
 				<div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] sm:w-[550px] md:w-[650px] h-[400px] sm:h-[550px] md:h-[650px] bg-red-900/40 rounded-full blur-[220px] opacity-20 pointer-events-none" />
 
@@ -144,8 +144,8 @@ export default function Home() {
 						className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center"
 						variants={itemVariants}
 					>
-						Speakers
-					</motion.h2>
+						Speakers */}
+			{/* </motion.h2>
 
 					<div className="grid gap-6 justify-center px-4 sm:px-6 md:px-8 lg:px-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 						{speakers.map((speaker, index) => (
@@ -157,15 +157,15 @@ export default function Home() {
 								transition={{ delay: index * 0.08 }}
 								className="group perspective w-full"
 								onClick={() => setFlippedIndex(current => current === index ? null : index)}
-							>
-								<div
+							> */}
+			{/* <div
 									className={`relative w-full inline-block transition-transform duration-700 transform-style-preserve-3d
 								 ${flippedIndex === index ? 'rotate-y-180' : ''}
 								 group-hover:rotate-y-180 md:group-hover:rotate-y-180
 								 lg:scale-90`}
-								>
-									{/* FRONT SIDE */}
-									<div className="relative rounded-xl overflow-hidden backface-hidden border border-red-700">
+								> */}
+			{/* FRONT SIDE */}
+			{/* <div className="relative rounded-xl overflow-hidden backface-hidden border border-red-700">
 										<Image
 											width={500}
 											height={500}
@@ -173,10 +173,10 @@ export default function Home() {
 											alt={speaker.name}
 											className="w-full h-auto object-cover block"
 										/>
-									</div>
+									</div> */}
 
-									{/* BACK SIDE */}
-									<div
+			{/* BACK SIDE */}
+			{/* <div
 										className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-red-900/95 to-black/95
 								 rounded-xl border border-red-700 px-4 py-4 flex flex-col justify-center items-center
 								 text-center text-sm sm:text-base text-red-100 leading-snug rotate-y-180 backface-hidden overflow-y-auto scrollbar-none"
@@ -185,12 +185,12 @@ export default function Home() {
 										<div>{speaker.desc}</div>
 									</div>
 								</div>
-							</motion.div>
-						))}
+							</motion.div> */}
+			{/* ))}
 					</div>
 
 				</motion.div>
-			</motion.section>
+			</motion.section> */}
 
 			{/* Divider */}
 			<hr className="border-t border-red-500/30 mx-4 sm:mx-8 md:mx-16" />
