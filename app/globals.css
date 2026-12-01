@@ -7,6 +7,16 @@
   -webkit-text-stroke: 2px white;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-season-number {
     animation: season-float 6s ease-in-out infinite;
@@ -23,15 +33,23 @@
 }
 
 @keyframes season-float {
-  50% { transform: translateY(-10px) scale(1.03); }
+  50% {
+    transform: translateY(-10px) scale(1.03);
+  }
 }
 
 @keyframes hero-rise {
-  from { transform: translateY(20px); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(20px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {

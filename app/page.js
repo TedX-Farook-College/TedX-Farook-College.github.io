@@ -30,14 +30,14 @@ export default function Home() {
 
 
 	const speakers = [
-		{ image: '/images/s4/speakers/Ajmal.webp', name: 'Dr. Ajmal Mueen M A', desc: <span>Dr Ajmal Mueen M A is a renowned historian and academic from Kozhikode, Kerala, who heads the Department of History at MAMO College. He is known for his work on the city's multicultural heritage and for moving history beyond the classroom, taking it out of textbooks so people can experience it for real. He is the founder of City Chronicles and directs the Calicut Heritage Walk, and his commentary has been cited in publications such as The Hindu. He also collaborates with groups like ARPO as a heritage consultant.</span> },
+		{ image: '/images/s4/speakers/Kareem.webp', name: 'Abdul Kareem', desc: <span>Abdul Kareem, popularly known as Kareemgraphy, is a calligraffiti artist and designer from Malappuram, Kerala. His work fuses Arabic calligraphy with modern graffiti-inspired styles, and includes public art installations and live performances. His fascination with Arabic letters began at the age of six, and he spent years in Madinah studying old inscriptions. He founded Kareemgraphy in Doha, and his works have been featured at events such as the FIFA World Cup Qatar, AFC Asian Cup 2023 and the Dubai World Cup. He uses his style to address social realities and celebrates the human touch in a digital age</span> },
 		{ image: '/images/s4/speakers/Arjun.webp', name: 'Arjun Doney', desc: <span>Arjun Doney is a Sharjah-based entrepreneur, certified fitness trainer and digital content creator, widely recognised for his relatable family comedy videos on YouTube and Instagram. His ability to transform everyday moments into engaging and humorous content has earned him a loyal audience across multiple platforms. What began as a creative initiative during the 2020 lockdown to stay connected with relatives in Kerala has evolved into a successful digital presence, with his videos frequently reaching nearly a million views.</span> },
+		{ image: '/images/s4/speakers/Swapna.webp', name: 'Dr. M S Swapna', desc: <span>Dr. M. S. Swapna is a physicist and researcher from Thiruvananthapuram with a strong academic background in photonics and physics. She is a DST Women Scientist (WISE-PDF) at the University of Kerala, where her research focuses on nanobiophotonics, photothermal spectroscopy and time series analysis. She previously worked as a postdoctoral researcher at the University of Nova Gorica, Slovenia, from 2022 to 2024.Her work reflects her continued engagement with scientific research and exploration.</span> },
+		{ image: '/images/s4/speakers/Ajmal.webp', name: 'Dr. Ajmal Mueen M A', desc: <span>Dr Ajmal Mueen M A is a renowned historian and academic from Kozhikode, Kerala, who heads the Department of History at MAMO College. He is known for his work on the city's multicultural heritage and for moving history beyond the classroom, taking it out of textbooks so people can experience it for real. He is the founder of City Chronicles and directs the Calicut Heritage Walk, and his commentary has been cited in publications such as The Hindu. He also collaborates with groups like ARPO as a heritage consultant.</span> },
 		{ image: '/images/s4/speakers/Arundhathi.webp', name: 'Arundhathi Krishna', desc: <span>Arundhathi Krishna is the Community and Partnerships Head at TinkerHub Foundation and Curator of Global Shapers Kochi Hub. She builds programs that bridge formal education and employable tech across Kerala campuses. She is a two-time speaker at the Global Shapers Annual Summit, she has also represented her hub at the United Nations in Geneva, and continues to tackle education and workforce challenges through partnerships and open learning spaces.</span> },
 		{ image: '/images/s4/speakers/Joy.webp', name: 'Cholin Joy', desc: <span>Cholin Joy is a wildlife enthusiast, photographer, videographer and nature storyteller, known online through pikolins.vibe and pikwoods. He creates documentary-style videos that capture his travels and encounters with wildlife, offering viewers a glimpse into the natural world. His exploration takes him all over India and features forest safaris and stays, trekking, and journeys through national parks. Joy also conducts wildlife workshops, sharing his love for nature and encouraging others to explore the wilderness.</span> },
-		{ image: '/images/s4/speakers/Kareem.webp', name: 'Abdul Kareem', desc: <span>Abdul Kareem, popularly known as Kareemgraphy, is a calligraffiti artist and designer from Malappuram, Kerala. His work fuses Arabic calligraphy with modern graffiti-inspired styles, and includes public art installations and live performances. His fascination with Arabic letters began at the age of six, and he spent years in Madinah studying old inscriptions. He founded Kareemgraphy in Doha, and his works have been featured at events such as the FIFA World Cup Qatar, AFC Asian Cup 2023 and the Dubai World Cup. He uses his style to address social realities and celebrates the human touch in a digital age</span> },
 		{ image: '/images/s4/speakers/Kenz.webp', name: 'Kenz E C', desc: <span>Kenz Elachola, popularly known as Kenz EC, is the founder and CEO of Milliondots, a financial education institute focused on making financial markets and trading skills accessible through practical learning. He has shared his insights on finance and entrepreneurship at Josh Talks and hosts The Mind & Money, a podcast exploring money, markets and personal experiences.</span> },
 		{ image: '/images/s4/speakers/Nadir.webp', name: 'Nadir T K', desc: <span>Nadir TK is a third-year BSc Statistics student at Farook College and a content creator who uses digital platforms to share his experiences, reflections, and perspectives on life and personal growth. Through his content, he engages with audiences and peers, encouraging conversations and offering new ways of looking at everyday experiences. He was also a panelist at Sparsham 2026, the inter-college palliative care fest organised by Oasis GECT. Representing Farook College, he brings his experiences and perspectives to the TEDx stage.</span> },
-		{ image: '/images/s4/speakers/Swapna.webp', name: 'Dr. M S Swapna', desc: <span>Dr. M. S. Swapna is a physicist and researcher from Thiruvananthapuram with a strong academic background in photonics and physics. She is a DST Women Scientist (WISE-PDF) at the University of Kerala, where her research focuses on nanobiophotonics, photothermal spectroscopy and time series analysis. She previously worked as a postdoctoral researcher at the University of Nova Gorica, Slovenia, from 2022 to 2024.Her work reflects her continued engagement with scientific research and exploration.</span> },
 	];
 
 	return (
@@ -56,16 +56,18 @@ export default function Home() {
 				{/* Huge Background Text */}
 				<Image
 					src="/images/s4/xx.webp"
-
-					alt="TEDx Logo" width={1000} height={1000}
+					alt="TEDx Logo"
+					width={3240}
+					height={4050}
 					aria-hidden="true"
-					className="hero-season-number absolute transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
+					className="hero-season-number absolute left-1/2 top-1/2 h-auto w-full -translate-x-1/2 -translate-y-1/2 opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)] md:h-full md:w-auto"
 					style={{
-						WebkitTextStroke: '3px rgba(255,0,0,0.5)',
+						WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+						WebkitMaskComposite: 'source-in',
+						maskImage: 'linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)',
+						maskComposite: 'intersect',
 					}}
-				>
-					{/* <Image src="/images/s4/xx.webp" className="w-[12rem] sm:w-[18rem] md:w-[28rem] h-auto" /> */}
-				</Image>
+				/>
 
 				{/* Tag */}
 				<div className="hero-intro relative z-10 mb-5">
@@ -98,15 +100,6 @@ export default function Home() {
 					>
 						<a
 							href="#speakers"
-							onClick={(event) => {
-								if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-								event.preventDefault();
-								const speakersSection = document.getElementById('speakers');
-								if (!speakersSection) return;
-								window.history.pushState(null, '', '#speakers');
-								const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-								speakersSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-							}}
 							className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]"
 						>
 							Meet Our Speakers
@@ -134,7 +127,7 @@ export default function Home() {
 
 			{/*Speaker Section*/}
 			<motion.section
-				className="py-20 sm:py-22 md:py-26 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
+				className="scroll-mt-30 py-auto px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
 				initial="hidden"
 				id="speakers"
 				whileInView="visible"
