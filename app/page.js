@@ -104,11 +104,11 @@ export default function Home() {
 						<Link href="/season-3" className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
 							Explore Past Season
 						</Link>
-						{/* <a href="https://makemypass.com/event/tedx-fc-s3" target="_blank" rel="noopener noreferrer"> */}
-						<Link href="/book" className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-							Get Tickets <IoTicketOutline className="ml-2" />
-						</Link>
-						{/* </a> */}
+						<a href="https://makemypass.com/event/tedxfarook-college-season-4" target="_blank" rel="noopener noreferrer">
+							<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
+								Get Tickets <IoTicketOutline className="ml-2" />
+							</button>
+						</a>
 					</motion.div>
 				</div>
 

@@ -148,59 +148,59 @@ const Navbar = () => {
 							<ul className="flex flex-col gap-2 px-6 pb-6">
 								{navItems.map((item) => {
 									if (item.children) {
-									return (
-										<li key={item.label}>
-													<button
-														onClick={() =>
-															toggleMobileDropdown(item.label)
-														}
-														aria-expanded={mobileOpenDropdown === item.label}
-														aria-controls="mobile-seasons-menu"
-														className="w-full flex justify-between items-center py-3 px-4 text-white/90 hover:bg-white/10 rounded-lg"
+										return (
+											<li key={item.label}>
+												<button
+													onClick={() =>
+														toggleMobileDropdown(item.label)
+													}
+													aria-expanded={mobileOpenDropdown === item.label}
+													aria-controls="mobile-seasons-menu"
+													className="w-full flex justify-between items-center py-3 px-4 text-white/90 hover:bg-white/10 rounded-lg"
+												>
+													{item.label}
+													<span
+														className={`transition-transform ${mobileOpenDropdown === item.label
+															? 'rotate-180'
+															: ''
+															}`}
 													>
-														{item.label}
-														<span
-															className={`transition-transform ${mobileOpenDropdown === item.label
-																? 'rotate-180'
-																: ''
-																}`}
-														>
-															▾
-														</span>
-													</button>
+														▾
+													</span>
+												</button>
 
-													<AnimatePresence>
-														{mobileOpenDropdown === item.label && (
-															<motion.div
-																id="mobile-seasons-menu"
-																initial={{ opacity: 0, height: 0 }}
-																animate={{ opacity: 1, height: 'auto' }}
-																exit={{ opacity: 0, height: 0 }}
-																transition={{ duration: 0.2 }}
-																className="pl-4"
-															>
-																<div className="border-l border-white/10 pl-4">
-																	{item.children.map((child) => (
-																		<Link
-																			prefetch={false}
-																			key={child.href}
-																			href={child.href}
-																			onClick={() => setIsOpen(false)}
-																			className="
+												<AnimatePresence>
+													{mobileOpenDropdown === item.label && (
+														<motion.div
+															id="mobile-seasons-menu"
+															initial={{ opacity: 0, height: 0 }}
+															animate={{ opacity: 1, height: 'auto' }}
+															exit={{ opacity: 0, height: 0 }}
+															transition={{ duration: 0.2 }}
+															className="pl-4"
+														>
+															<div className="border-l border-white/10 pl-4">
+																{item.children.map((child) => (
+																	<Link
+																		prefetch={false}
+																		key={child.href}
+																		href={child.href}
+																		onClick={() => setIsOpen(false)}
+																		className="
 																			block py-2 px-2 text-sm text-white/70
 																			transition-all duration-200
 																			hover:text-white
 																			hover:translate-x-1
 																			"
-																		>
-																			{child.label}
-																		</Link>
-																	))}
-																</div>
-															</motion.div>
-														)}
-													</AnimatePresence>
-										</li>
+																	>
+																		{child.label}
+																	</Link>
+																))}
+															</div>
+														</motion.div>
+													)}
+												</AnimatePresence>
+											</li>
 										);
 									}
 
@@ -347,9 +347,11 @@ z-[1000]
 					})}
 				</ul>
 				<div>
-					<Link href="/book" className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
-						Get Tickets <IoTicketOutline className="ml-2" size={20} />
-					</Link>
+					<a href="https://makemypass.com/event/tedxfarook-college-season-4" target="_blank" rel="noopener noreferrer">
+						<button type="button" className="shrink-0 hidden lg:flex items-center justify-center whitespace-nowrap border border-red-500 bg-red-500 px-3 py-2 text-xs font-semibold text-white transition duration-300 hover:scale-105 hover:bg-transparent hover:text-red-500 rounded-full sm:px-5 sm:py-2.5 sm:text-sm md:text-lg lg:px-8 lg:py-3 lg:text-xl">
+							Get Tickets <IoTicketOutline className="ml-2" size={20} />
+						</button>
+					</a>
 				</div>
 
 				{/* Mobile Button */}
