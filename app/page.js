@@ -30,12 +30,14 @@ export default function Home() {
 
 
 	const speakers = [
-		{ image: '/images/s3/speakers/Aleena-Aakashamittayi.webp', name: 'Aleena Aakashamittayi', desc: <span>Poet, writer and Dalit feminist thinker from Kerala whose work explores themes of horror, mythology, gender, religion and caste politics. Her poetry often blends the supernatural with everyday experiences, offering a distinct perspective rooted in the Dalit Christian experience. Her poetry collection <i>Silk Route</i> has won Kerala State Sahitya Akademi Kanakashree Award.</span> },
-		{ image: '/images/s3/speakers/Dr.-Habeeb-C.webp', name: 'Dr. Habeeb C', desc: <span>Dr. Habeeb C, president of the Kerala Federation of the Blind, is a leading disability rights advocate and scholar in Disability Studies. An Assistant Professor at Farook College, he’s also a noted speaker, musician, and trainer promoting inclusion and awareness.</span> },
-		{ image: '/images/s3/speakers/Naseef-Kalayath.webp', name: 'Naseef Kalayath', desc: <span>Writer and storyteller from Pookkottur, Malappuram. Writing under the name <i>Chithalukal</i>, he shares stories that touch on love, faith, and the little moments that shape our lives. His debut novel “Kadeeja” was published by DC Books. Naseef also works as a scriptwriter and content creator, bringing ordinary stories to life with honesty and heart.</span> },
-		{ image: '/images/s3/speakers/pt-muhammed.webp', name: 'PT Muhammed', desc: <span>A versatile social entrepreneur, PT Muhammad left a stable job in Delhi after being inspired by the <i>Food on Wheels</i> project, later becoming its CEO. He also leads the <i>Sukoon Edu Foundation</i>, working to spread education at the grassroots and promote community development. Known for his <i>PT Stories</i> video series that captures his experiences of travelling across North India, he has built a strong social media presence while also excelling as a brand specialist and UI/UX designer.</span> },
-		{ image: '/images/s3/speakers/RJ-Twinkle-Sheethal.webp', name: 'RJ Twinkle Sheethal', desc: <span>From charging up airwaves to capturing hearts on screen, Twinkle Sheetal has been a voice of charm and authenticity. She began her journey as an RJ with Club FM, hosting the vibrant morning show and the much-loved segment <i>Tune in with Twinkle</i>. Her natural flair for connecting with people later took her to television, where she became a familiar face as the host of <i>Udan Panam</i> on Mazhavil Manorama. Today, she continues to inspire and entertain as a talk show host and content creator on Instagram.</span> },
-		{ image: '/images/s3/speakers/Shibli-Rahiman-K-P.webp', name: 'Shibli Rahiman K P', desc: <span>Visionary entrepreneur and ecosystem builder, currently Chairman of RAC. He leads initiatives to empower founders and strengthen Kerala’s startup ecosystem. He has co-founded and guided multiple ventures under RAC and its associated companies. Shibli’s work spans ideation to investment and growth acceleration, making him a trusted mentor committed to democratizing entrepreneurship and driving sustainable economic growth through innovation.</span> },
+		{ image: '/images/s4/speakers/Ajmal.webp', name: 'Dr. Ajmal Mueen M A', desc: <span>Dr Ajmal Mueen M A is a renowned historian and academic from Kozhikode, Kerala, who heads the Department of History at MAMO College. He is known for his work on the city's multicultural heritage and for moving history beyond the classroom, taking it out of textbooks so people can experience it for real. He is the founder of City Chronicles and directs the Calicut Heritage Walk, and his commentary has been cited in publications such as The Hindu. He also collaborates with groups like ARPO as a heritage consultant.</span> },
+		{ image: '/images/s4/speakers/Arjun.webp', name: 'Arjun Doney', desc: <span>Arjun Doney is a Sharjah-based entrepreneur, certified fitness trainer and digital content creator, widely recognised for his relatable family comedy videos on YouTube and Instagram. His ability to transform everyday moments into engaging and humorous content has earned him a loyal audience across multiple platforms. What began as a creative initiative during the 2020 lockdown to stay connected with relatives in Kerala has evolved into a successful digital presence, with his videos frequently reaching nearly a million views.</span> },
+		{ image: '/images/s4/speakers/Arundhathi.webp', name: 'Arundhathi Krishna', desc: <span>Arundhathi Krishna is the Community and Partnerships Head at TinkerHub Foundation and Curator of Global Shapers Kochi Hub. She builds programs that bridge formal education and employable tech across Kerala campuses. She is a two-time speaker at the Global Shapers Annual Summit, she has also represented her hub at the United Nations in Geneva, and continues to tackle education and workforce challenges through partnerships and open learning spaces.</span> },
+		{ image: '/images/s4/speakers/Joy.webp', name: 'Cholin Joy', desc: <span>Cholin Joy is a wildlife enthusiast, photographer, videographer and nature storyteller, known online through pikolins.vibe and pikwoods. He creates documentary-style videos that capture his travels and encounters with wildlife, offering viewers a glimpse into the natural world. His exploration takes him all over India and features forest safaris and stays, trekking, and journeys through national parks. Joy also conducts wildlife workshops, sharing his love for nature and encouraging others to explore the wilderness.</span> },
+		{ image: '/images/s4/speakers/Kareem.webp', name: 'Abdul Kareem', desc: <span>Abdul Kareem, popularly known as Kareemgraphy, is a calligraffiti artist and designer from Malappuram, Kerala. His work fuses Arabic calligraphy with modern graffiti-inspired styles, and includes public art installations and live performances. His fascination with Arabic letters began at the age of six, and he spent years in Madinah studying old inscriptions. He founded Kareemgraphy in Doha, and his works have been featured at events such as the FIFA World Cup Qatar, AFC Asian Cup 2023 and the Dubai World Cup. He uses his style to address social realities and celebrates the human touch in a digital age</span> },
+		{ image: '/images/s4/speakers/Kenz.webp', name: 'Kenz E C', desc: <span>Kenz Elachola, popularly known as Kenz EC, is the founder and CEO of Milliondots, a financial education institute focused on making financial markets and trading skills accessible through practical learning. He has shared his insights on finance and entrepreneurship at Josh Talks and hosts The Mind & Money, a podcast exploring money, markets and personal experiences.</span> },
+		{ image: '/images/s4/speakers/Nadir.webp', name: 'Nadir T K', desc: <span>Nadir TK is a third-year BSc Statistics student at Farook College and a content creator who uses digital platforms to share his experiences, reflections, and perspectives on life and personal growth. Through his content, he engages with audiences and peers, encouraging conversations and offering new ways of looking at everyday experiences. He was also a panelist at Sparsham 2026, the inter-college palliative care fest organised by Oasis GECT. Representing Farook College, he brings his experiences and perspectives to the TEDx stage.</span> },
+		{ image: '/images/s4/speakers/Swapna.webp', name: 'Dr. M S Swapna', desc: <span>Dr. M. S. Swapna is a physicist and researcher from Thiruvananthapuram with a strong academic background in photonics and physics. She is a DST Women Scientist (WISE-PDF) at the University of Kerala, where her research focuses on nanobiophotonics, photothermal spectroscopy and time series analysis. She previously worked as a postdoctoral researcher at the University of Nova Gorica, Slovenia, from 2022 to 2024.Her work reflects her continued engagement with scientific research and exploration.</span> },
 	];
 
 	return (
@@ -52,20 +54,23 @@ export default function Home() {
 				<div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#ff000010,transparent_70%)]"></div>
 
 				{/* Huge Background Text */}
-				<div
+				<Image
+					src="/images/s4/xx.webp"
+
+					alt="TEDx Logo" width={1000} height={1000}
 					aria-hidden="true"
-					className="hero-season-number absolute inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
+					className="hero-season-number absolute transform -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 inset-0 flex items-center justify-center text-[12rem] sm:text-[18rem] md:text-[28rem] font-extrabold select-none opacity-30 text-red-800/20 drop-shadow-[0_0_60px_rgba(255,0,0,0.4)]"
 					style={{
 						WebkitTextStroke: '3px rgba(255,0,0,0.5)',
 					}}
 				>
-					S4
-				</div>
+					{/* <Image src="/images/s4/xx.webp" className="w-[12rem] sm:w-[18rem] md:w-[28rem] h-auto" /> */}
+				</Image>
 
 				{/* Tag */}
 				<div className="hero-intro relative z-10 mb-5">
-					<span className="border border-red-500/40 bg-red-500/10 text-red-400 px-5 py-2 rounded-full text-sm tracking-[0.2em] uppercase">
-						TEDxFarookCollege
+					<span className="border border-red-500/40 bg-red-500/10 text-red-400 px-5 py-2 rounded-full text-sm tracking-[0.2em]">
+						TEDxFAROOK COLLEGE
 					</span>
 				</div>
 
@@ -74,16 +79,6 @@ export default function Home() {
 					<span className="text-white">Season</span>{' '}
 					<span className="text-red-500">4</span>
 				</h1>
-
-				{/* Coming Soon */}
-				{/* <motion.h3
-					className="text-xl sm:text-2xl md:text-4xl text-white/80 mt-4 font-light tracking-[0.25em] uppercase relative z-10"
-					initial={{ opacity: 0, y: 20 }}
-					animate={{ opacity: 1, y: 0 }}
-					transition={{ delay: 0.2 }}
-				>
-					Coming Soon
-				</motion.h3> */}
 
 				{/* Description */}
 				<p className="hero-intro text-white/60 mt-6 max-w-2xl relative z-10 text-sm sm:text-base leading-relaxed">
@@ -101,9 +96,21 @@ export default function Home() {
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ delay: 0.6 }}
 					>
-						<Link href="/season-3" className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
-							Explore Past Season
-						</Link>
+						<a
+							href="#speakers"
+							onClick={(event) => {
+								if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+								event.preventDefault();
+								const speakersSection = document.getElementById('speakers');
+								if (!speakersSection) return;
+								window.history.pushState(null, '', '#speakers');
+								const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+								speakersSection.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+							}}
+							className="border border-red-500 text-red-400 hover:bg-red-500 hover:text-white px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]"
+						>
+							Meet Our Speakers
+						</a>
 						<a href="https://makemypass.com/event/tedxfarook-college-season-4" target="_blank" rel="noopener noreferrer">
 							<button className="border flex items-center justify-center border-red-500 bg-red-500 text-white hover:bg-transparent hover:text-red-500 px-8 py-3 rounded-full font-semibold transition duration-300 hover:scale-105 min-w-[240px]">
 								Get Tickets <IoTicketOutline className="ml-2" />
@@ -126,15 +133,16 @@ export default function Home() {
 			</section>
 
 			{/*Speaker Section*/}
-			{/* <motion.section
-				className="py-12 sm:py-16 md:py-20 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
+			<motion.section
+				className="py-20 sm:py-22 md:py-26 px-4 sm:px-8 md:px-12 lg:px-16 relative z-10"
 				initial="hidden"
+				id="speakers"
 				whileInView="visible"
 				viewport={{ once: true }}
 				variants={containerVariants}
-			> */}
+			>
 
-			{/* <div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[300px] sm:w-[450px] md:w-[550px] h-[300px] sm:h-[450px] md:h-[550px] bg-red-600/50 rounded-full blur-[180px] opacity-30 pointer-events-none" />
+				<div aria-hidden="true" className="pointer-events-none absolute top-0 right-0 w-[300px] sm:w-[450px] md:w-[550px] h-[300px] sm:h-[450px] md:h-[550px] bg-red-600/50 rounded-full blur-[180px] opacity-30 pointer-events-none" />
 
 				<div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] sm:w-[550px] md:w-[650px] h-[400px] sm:h-[550px] md:h-[650px] bg-red-900/40 rounded-full blur-[220px] opacity-20 pointer-events-none" />
 
@@ -144,8 +152,8 @@ export default function Home() {
 						className="text-white text-3xl sm:text-2xl lg:text-6xl  font-bold mb-12 text-center"
 						variants={itemVariants}
 					>
-						Speakers */}
-			{/* </motion.h2>
+						Speakers
+					</motion.h2>
 
 					<div className="grid gap-6 justify-center px-4 sm:px-6 md:px-8 lg:px-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 						{speakers.map((speaker, index) => (
@@ -157,15 +165,15 @@ export default function Home() {
 								transition={{ delay: index * 0.08 }}
 								className="group perspective w-full"
 								onClick={() => setFlippedIndex(current => current === index ? null : index)}
-							> */}
-			{/* <div
+							>
+								<div
 									className={`relative w-full inline-block transition-transform duration-700 transform-style-preserve-3d
 								 ${flippedIndex === index ? 'rotate-y-180' : ''}
 								 group-hover:rotate-y-180 md:group-hover:rotate-y-180
 								 lg:scale-90`}
-								> */}
-			{/* FRONT SIDE */}
-			{/* <div className="relative rounded-xl overflow-hidden backface-hidden border border-red-700">
+								>
+									{/* FRONT SIDE */}
+									<div className="relative rounded-xl overflow-hidden backface-hidden border border-red-700">
 										<Image
 											width={500}
 											height={500}
@@ -173,10 +181,10 @@ export default function Home() {
 											alt={speaker.name}
 											className="w-full h-auto object-cover block"
 										/>
-									</div> */}
+									</div>
 
-			{/* BACK SIDE */}
-			{/* <div
+									{/* BACK SIDE */}
+									<div
 										className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-red-900/95 to-black/95
 								 rounded-xl border border-red-700 px-4 py-4 flex flex-col justify-center items-center
 								 text-center text-sm sm:text-base text-red-100 leading-snug rotate-y-180 backface-hidden overflow-y-auto scrollbar-none"
@@ -185,13 +193,12 @@ export default function Home() {
 										<div>{speaker.desc}</div>
 									</div>
 								</div>
-							</motion.div> */}
-			{/* ))}
+							</motion.div>
+						))}
 					</div>
 
 				</motion.div>
-			</motion.section> */}
-
+			</motion.section>
 			{/* Divider */}
 			<hr className="border-t border-red-500/30 mx-4 sm:mx-8 md:mx-16" />
 

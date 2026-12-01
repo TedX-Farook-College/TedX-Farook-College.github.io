@@ -250,7 +250,7 @@ z-[1000]
 						width={240}
 						height={40}
 						priority
-						src="/images/tedx-logo/logo-white.webp"
+						src="/images/tedx-farook-collage.webp"
 						alt="Logo"
 						className="w-32 sm:w-40 md:w-48 lg:w-60"
 						sizes="(min-width: 1024px) 240px, (min-width: 768px) 192px, (min-width: 640px) 160px, 128px"
