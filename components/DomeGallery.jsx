@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useCallback, useState } from 'react';
 import { useGesture } from '@use-gesture/react';
+import Image from 'next/image';
 
 const DEFAULT_IMAGES = [
   {
@@ -1019,12 +1020,15 @@ export default function DomeGallery({
                       borderRadius: `var(--tile-radius, ${imageBorderRadius})`,
                       backfaceVisibility: 'hidden'
                     }}>
-                    <img
+                    <Image
                       src={it.preview || it.src}
-                      loading="lazy"
+                      alt={it.alt || ''}
+                      fill
+                      sizes="(max-width: 767px) 200px, 300px"
+                      quality={75}
+                      loading="eager"
                       decoding="async"
                       draggable={false}
-                      alt={it.alt || ""}
                       className="object-cover pointer-events-none"
                       style={{
                         backfaceVisibility: 'hidden',
