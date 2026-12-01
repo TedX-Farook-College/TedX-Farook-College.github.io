@@ -26,7 +26,7 @@ export const metadata = {
 		siteName: 'TEDx Farook College',
 		images: [
 			{
-				url: '/og-image.jpg',
+				url: '/web-page.webp',
 				width: 1200,
 				height: 630,
 			},
@@ -38,7 +38,7 @@ export const metadata = {
 		title: 'TedXFC X4',
 		description:
 			'Join us for innovation and inspiration.',
-		images: ['/twitter-image.jpg'],
+		images: ['/web-page.webp'],
 	},
 	robots: {
 		index: true,
