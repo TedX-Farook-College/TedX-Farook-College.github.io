@@ -42,7 +42,7 @@ export const HoverEffect = ({ items, className }) => {
 									height={300}
 									// sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
 									src={item.logo}
-								alt={`${item.name ?? item.title ?? 'Sponsor'} logo`}
+									alt={`${item.name ?? item.title ?? 'Sponsor'} logo`}
 									sizes="(max-width: 640px) 100vw, 300px"
 									className="w-full h-48 object-contain rounded-t-2xl"
 								/>
@@ -60,11 +60,7 @@ export const HoverEffect = ({ items, className }) => {
 					onMouseLeave: () => setHoveredIndex(null),
 				};
 
-				return item?.link ? (
-					<a href={item.link} target="_blank" rel="noopener noreferrer" key={key} {...wrapperProps}>
-						{cardContent}
-					</a>
-				) : (
+				return (
 					<div key={key} {...wrapperProps}>
 						{cardContent}
 					</div>

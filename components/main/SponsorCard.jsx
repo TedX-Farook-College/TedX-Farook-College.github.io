@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import { Card, CardTitle } from '@/components/ui/card-hover-effect';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
 
-export function SponsorCard({ logo, name, link, className }) {
+export function SponsorCard({ logo, name, className }) {
 	const cardContent = (
 		<Card
 			className={cn(
@@ -19,19 +18,6 @@ export function SponsorCard({ logo, name, link, className }) {
 			</div>
 		</Card>
 	);
-
-	if (link) {
-		return (
-			<a
-				href={link}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="relative group block h-full w-full"
-			>
-				{cardContent}
-			</a>
-		);
-	}
 
 	return (
 		<div className="relative group block h-full w-full">{cardContent}</div>

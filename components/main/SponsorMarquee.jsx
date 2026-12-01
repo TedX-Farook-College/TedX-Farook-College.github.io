@@ -38,7 +38,6 @@ export function SponsorMarquee() {
 							key={sponsor.name}
 							logo={sponsor.logo}
 							name={sponsor.name}
-							link={sponsor.link}
 						/>
 					))}
 				</Marquee>
