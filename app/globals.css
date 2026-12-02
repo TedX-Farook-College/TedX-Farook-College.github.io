@@ -25,6 +25,10 @@ html {
   .hero-intro {
     animation: hero-rise 0.6s ease-out;
   }
+
+  .back-to-top-floating {
+    animation: back-to-top-float 2.4s ease-in-out infinite;
+  }
 }
 
 .item__image:focus-visible {
@@ -45,6 +49,12 @@ html {
 
   to {
     transform: translateY(0);
+  }
+}
+
+@keyframes back-to-top-float {
+  50% {
+    transform: translateY(-5px);
   }
 }
 

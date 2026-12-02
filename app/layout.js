@@ -1,6 +1,7 @@
 import { GoogleAnalytics } from '@next/third-parties/google';
 import NavigationLoading from '@/components/main/NavigationLoading';
 import MotionPreferences from '@/components/main/MotionPreferences';
+import BackToTopButton from '@/components/main/BackToTopButton';
 import './globals.css';
 
 export const metadata = {
@@ -67,6 +68,7 @@ export default function RootLayout({ children }) {
 						<NavigationLoading>{children}</NavigationLoading>
 					</MotionPreferences>
 				</main>
+				<BackToTopButton />
 
 
 				{/* ✅ Correct placement */}
